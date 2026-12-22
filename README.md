@@ -10,7 +10,8 @@ mansa en `(5,2,3)` y `R5/Z27`.
 **Licencia:** código GPL-3.0-or-later; notas, actas, JSON y manifiestos
 CC BY 4.0 (ver `LICENSES.md`).
 **Repositorio:** <https://github.com/alexisromtz-lab/geometria-modulos-r22-r25>
-**DOI Zenodo:** pendiente de depósito en esta edición; ver `zenodo.md`.
+**DOI Zenodo (v1.0.0):** [10.5281/zenodo.25541118](https://doi.org/10.5281/zenodo.25541118)
+· **DOI conceptual:** [10.5281/zenodo.25541117](https://doi.org/10.5281/zenodo.25541117)
 
 ## Resultados
 

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Si usas este paquete, cita la release v1.0.0 y el DOI de Zenodo cuando exista."
+message: "Si usas este paquete, cita la release v1.0.0 y el DOI de Zenodo 10.5281/zenodo.25541118."
 title: "Geometría de módulos R22–R25: clases R16 en (5,2,3), censo de 120 subgrupos y criterio característico de la parte mansa"
 abstract: >-
   Paquete reproducible de cuatro rondas sobre formas HNF, clases R16 y
@@ -37,3 +37,8 @@ keywords:
   - reproducibility
 version: 1.0.0
 date-released: "2026-12-22"
+doi: "10.5281/zenodo.25541118"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25541117"
+    description: "DOI conceptual del paquete: resuelve siempre a la versión más reciente depositada; el campo doi nombra v1.0.0."

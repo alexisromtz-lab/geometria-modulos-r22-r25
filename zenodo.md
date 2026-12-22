@@ -12,7 +12,8 @@
 - **Idioma:** Español (`spa`)
 - **Fecha:** 2026-12-22
 - **Licencia del registro:** CC BY 4.0 para notas, actas, JSON y manifiestos; código y verificadores bajo **GPLv3 (GPL-3.0-or-later)**. Ver `LICENSES.md`.
-- **DOI:** `[DOI pendiente de depósito]`
+- **DOI de versión:** `10.5281/zenodo.25541118` (https://doi.org/10.5281/zenodo.25541118)
+- **DOI conceptual:** `10.5281/zenodo.25541117` (https://doi.org/10.5281/zenodo.25541117)
 - **Repositorio:** <https://github.com/alexisromtz-lab/geometria-modulos-r22-r25> (tag `v1.0.0`)
 
 ## Abstract
