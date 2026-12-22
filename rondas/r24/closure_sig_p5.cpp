@@ -1,0 +1,350 @@
+#include <iostream>
+#include <vector>
+#include <array>
+#include <unordered_map>
+#include <algorithm>
+#include <chrono>
+#include <iomanip>
+#include <cstdint>
+#include <cstdlib>
+#include <string>
+#include <thread>
+#include <atomic>
+#include <fstream>
+#include <sstream>
+#include <mutex>
+#include <cstring>
+#include <map>
+using namespace std;
+using i64=long long; using i128=__int128_t;
+static const int D=5;
+static int P, E, N, Q; // ring Z/p^E=Z/N; level Q=p^(E-1)
+struct Mat { array<array<int,D>,D> a{}; };
+struct Key {
+    array<uint8_t,25> b{};
+    bool operator==(Key const&o)const{return b==o.b;}
+};
+struct KeyHash {
+    size_t operator()(Key const&k)const{
+        uint64_t h=1469598103934665603ULL;
+        for(int i=0;i<25;i++){h^=k.b[i];h*=1099511628211ULL;}
+        return h;
+    }
+};
+static inline Key keyOf(Mat const& H){
+    Key k; for(int i=0;i<D;i++)for(int j=0;j<D;j++) k.b[i*D+j]=(uint8_t)H.a[i][j]; return k;
+}
+static inline i64 egcd(i64 a,i64 b,i64&x,i64&y){
+    i64 old_r=a,r=b,old_s=1,s=0,old_t=0,t=1;
+    while(r){i64 q=old_r/r; i64 nr=old_r-q*r; old_r=r;r=nr; i64 ns=old_s-q*s; old_s=s;s=ns; i64 nt=old_t-q*t; old_t=t;t=nt;}
+    if(old_r<0){old_r=-old_r;old_s=-old_s;old_t=-old_t;}
+    x=old_s;y=old_t;return old_r;
+}
+// row HNF over Z: canonical upper triangular with positive pivots and entries above pivots reduced mod pivot
+static inline i64 fdiv(i64 a,i64 b){ i64 q=a/b,r=a%b; if(r!=0 && ((r>0)!=(b>0))) q--; return q; }
+static inline i64 fmod(i64 a,i64 b){ i64 r=a%b; if(r!=0 && ((r>0)!=(b>0))) r+=b; return r; }
+static Mat row_hnf(vector<array<i64,D>> M){
+    int m=M.size(); int r=0;
+    for(int j=0;j<D;j++){
+        if(r>=m) break;
+        int i=r; while(i<m && M[i][j]==0) i++;
+        if(i==m) continue;
+        swap(M[r],M[i]);
+        auto &pr=M[r];
+        i64 a=pr[j];
+        for(int ii=r+1;ii<m;ii++){
+            auto &row=M[ii]; i64 b=row[j];
+            if(b==0) continue;
+            if(a==0){ swap(M[r],M[ii]); pr=M[r]; a=pr[j]; continue; }
+            if(fmod(b,a)==0){ i64 q=fdiv(b,a); if(q){ for(int k=0;k<D;k++) row[k]-=q*pr[k]; } continue; }
+            if(fmod(a,b)==0){ i64 q=fdiv(a,b); auto oldr=pr; pr=row; M[r]=row; for(int k=0;k<D;k++) row[k]=oldr[k]-q*row[k]; a=pr[j]; continue; }
+            i64 s,t; i64 g=egcd(a,b,s,t);
+            auto oldr=pr;
+            array<i64,D> newr{}, newi{};
+            for(int k=0;k<D;k++){ newr[k]=s*oldr[k]+t*row[k]; newi[k]=(-b/g)*oldr[k]+(a/g)*row[k]; }
+            pr=newr; M[r]=newr; row=newi; a=newr[j];
+        }
+        if(pr[j]<0){ for(int k=0;k<D;k++) pr[k]=-pr[k]; }
+        i64 piv=pr[j];
+        if(piv){
+            for(int ii=0;ii<r;ii++){
+                auto &row=M[ii]; i64 x=row[j];
+                if(x){ i64 q=fdiv(x,piv); for(int k=0;k<D;k++) row[k]-=q*pr[k]; }
+            }
+        }
+        r++;
+    }
+    Mat H; int rr=0;
+    for(int i=0;i<m && rr<D;i++) if(any_of(M[i].begin(),M[i].end(),[](i64 x){return x!=0;})) {
+        for(int j=0;j<D;j++) H.a[rr][j]=(int)M[i][j]; rr++;
+    }
+    if(rr!=D){ cerr<<"row_hnf rank "<<rr<<"\n"; exit(1); }
+    // ensure entries modulo N (they should be canonical 0..diag)
+    return H;
+}
+static Mat canonical(vector<array<i64,D>> rows){
+    // reduce rows mod N, append N*I
+    for(auto &r:rows) for(int j=0;j<D;j++){ i64 x=r[j]%N; if(x<0)x+=N; r[j]=x; }
+    for(int i=0;i<D;i++){ array<i64,D> e{}; e[i]=N; rows.push_back(e); }
+    return row_hnf(rows);
+}
+static inline bool isZeroRow(array<int,D> const&r){for(int j=0;j<D;j++) if(r[j]) return false;return true;}
+struct Module { Mat H; array<i64,D> diag; i64 size; int size_exp; };
+static inline i64 modN(i64 x){ x%=N; if(x<0)x+=N; return x; }
+static Mat dualScaled(Mat const&H){
+    // S = N * (H^T)^{-1}; solve H^T X = N I (H upper triangular => H^T lower triangular)
+    i64 X[D][D]{};
+    for(int c=0;c<D;c++){
+        for(int i=0;i<D;i++){
+            i64 rhs = (i==c)?N:0;
+            for(int j=0;j<i;j++) rhs -= (i64)H.a[j][i] * X[j][c];
+            i64 d=H.a[i][i];
+            if(rhs % d !=0){ cerr<<"dual noninteger\n"; exit(1); }
+            X[i][c]=rhs/d;
+        }
+    }
+    Mat S; for(int i=0;i<D;i++)for(int j=0;j<D;j++) S.a[i][j]=(int)X[i][j];
+    return S;
+}
+static Mat capMat(Module const&A, Module const&B, Mat const* dualA=nullptr, Mat const* dualB=nullptr){
+    Mat dA = dualA?*dualA:dualScaled(A.H);
+    Mat dB = dualB?*dualB:dualScaled(B.H);
+    vector<array<i64,D>> rows;
+    for(int i=0;i<D;i++){ array<i64,D> r; for(int j=0;j<D;j++) r[j]=(i64)dA.a[i][j]; rows.push_back(r); }
+    for(int i=0;i<D;i++){ array<i64,D> r; for(int j=0;j<D;j++) r[j]=(i64)dB.a[i][j]; rows.push_back(r); }
+    Mat K=row_hnf(rows);
+    vector<array<i64,D>> Xrows; for(int i=0;i<D;i++){ array<i64,D> r{}; Xrows.push_back(r); }
+    for(int c=0;c<D;c++){
+        for(int i=0;i<D;i++){
+            i64 rhs=(i==c)?N:0;
+            for(int j=0;j<i;j++) rhs -= (i64)K.a[j][i]*Xrows[j][c];
+            i64 d=K.a[i][i];
+            if(rhs%d!=0){ cerr<<"cap noninteger\n"; exit(1); }
+            Xrows[i][c]=rhs/d;
+        }
+    }
+    return canonical(Xrows);
+}
+static int valP(i64 x){
+    int v=0; while(v<E && x%P==0){x/=P;v++;} return v;
+}
+static Module makeModule(Mat const&H){
+    Module m; m.H=H; i64 det=1; int vsum=0;
+    for(int i=0;i<D;i++){m.diag[i]=H.a[i][i]; det*=H.a[i][i]; vsum+=valP(H.a[i][i]);}
+    i64 tot=1; for(int i=0;i<D;i++) tot*=N;
+    if(tot%det){ cerr<<"size nonint\n";exit(1);} m.size=tot/det; m.size_exp=E*D-vsum; return m;
+}
+static Mat sumMat(Module const&A, Module const&B){
+    vector<array<i64,D>> rows;
+    for(int i=0;i<D;i++){ array<i64,D> r; for(int j=0;j<D;j++) r[j]=A.H.a[i][j]; rows.push_back(r); }
+    for(int i=0;i<D;i++){ array<i64,D> r; for(int j=0;j<D;j++) r[j]=B.H.a[i][j]; rows.push_back(r); }
+    return canonical(rows);
+}
+static Mat pmulMat(Module const&A){
+    vector<array<i64,D>> rows;
+    for(int i=0;i<D;i++){ array<i64,D> r; for(int j=0;j<D;j++) r[j]=(i64)A.H.a[i][j]*P; rows.push_back(r); }
+    return canonical(rows);
+}
+static bool containsRow(Mat const&A, array<int,D> const&y){
+    // test y in A mod N; preserve original y mod N
+    i64 c[D]{};
+    for(int k=0;k<D;k++){
+        i64 s=(i64)y[k];
+        for(int i=0;i<k;i++) s -= c[i]*(i64)A.a[i][k];
+        i64 d=A.a[k][k];
+        if(s % d !=0) return false;
+        c[k]=s/d;
+    }
+    return true;
+}
+static bool containsModule(Module const&B, Module const&A){
+    // A subset B ? check all rows of A in B
+    for(int r=0;r<D;r++){
+        array<int,D> y; bool z=true;
+        for(int j=0;j<D;j++){ y[j]=A.H.a[r][j]; if(y[j]) z=false; }
+        if(!z && !containsRow(B.H,y)) return false;
+    }
+    return true;
+}
+static int colonVal(Module const&A, Module const&B){
+    if(B.size==1) return 0;
+    int kmax=0;
+    for(int r=0;r<D;r++){
+        array<int,D> b; bool z=true;
+        for(int j=0;j<D;j++){ b[j]=B.H.a[r][j]; if(b[j]) z=false; }
+        if(z) continue;
+        int vfound=E;
+        i64 pv=1;
+        for(int v=0;v<=E;v++){
+            array<int,D> y;
+            for(int j=0;j<D;j++) y[j]=(int)((pv*(i64)b[j])%N);
+            if(containsRow(A.H,y)){ vfound=v; break; }
+            pv=(pv*P)%N;
+        }
+        kmax=max(kmax,vfound);
+        if(kmax==E) break;
+    }
+    return kmax;
+}
+
+// --- SHA-256 ---
+static inline uint32_t rotr(uint32_t x,int n){return (x>>n)|(x<<(32-n));}
+static string sha256hex(const string &msg){
+    static const uint32_t K[64]={
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2};
+    uint32_t H[8]={0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19};
+    string data=msg; uint64_t bitlen=(uint64_t)msg.size()*8;
+    data.push_back((char)0x80);
+    while(data.size()%64!=56) data.push_back((char)0);
+    for(int i=7;i>=0;i--) data.push_back((char)((bitlen>>(8*i))&0xff));
+    for(size_t off=0; off<data.size(); off+=64){
+        uint32_t w[64];
+        for(int i=0;i<16;i++) w[i]=((uint32_t)(unsigned char)data[off+4*i]<<24)|((uint32_t)(unsigned char)data[off+4*i+1]<<16)|((uint32_t)(unsigned char)data[off+4*i+2]<<8)|((uint32_t)(unsigned char)data[off+4*i+3]);
+        for(int i=16;i<64;i++){ uint32_t s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>3); uint32_t s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>10); w[i]=w[i-16]+s0+w[i-7]+s1; }
+        uint32_t a=H[0],b=H[1],c=H[2],d0=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+        for(int i=0;i<64;i++){
+            uint32_t S1=rotr(e,6)^rotr(e,11)^rotr(e,25); uint32_t ch=(e&f)^((~e)&g);
+            uint32_t t1=h+S1+ch+K[i]+w[i]; uint32_t S0=rotr(a,2)^rotr(a,13)^rotr(a,22); uint32_t maj=(a&b)^(a&c)^(b&c);
+            uint32_t t2=S0+maj; h=g;g=f;f=e;e=d0+t1;d0=c;c=b;b=a;a=t1+t2;
+        }
+        H[0]+=a;H[1]+=b;H[2]+=c;H[3]+=d0;H[4]+=e;H[5]+=f;H[6]+=g;H[7]+=h;
+    }
+    static const char*hex="0123456789abcdef"; string out; out.reserve(64);
+    for(int i=0;i<8;i++) for(int j=3;j>=0;j--){ unsigned x=(H[i]>>(8*j))&0xff; out.push_back(hex[x>>4]); out.push_back(hex[x&15]); }
+    return out;
+}
+struct Descriptor {
+    int si, spi, pi_ct;
+    vector<pair<int,int>> pre;
+    long long sum_abs, cap_abs, colon_ii_len, colon_sum_len;
+    array<long long,16> sr{}, cr{};
+    array<long long,4> colhist{};
+};
+static string serDesc(Descriptor const&d){
+    ostringstream o;
+    o<<d.si<<','<<d.spi<<','<<d.pi_ct<<'|'<<d.pre.size();
+    for(auto&pr:d.pre) o<<':'<<pr.first<<','<<pr.second;
+    o<<'|'<<d.sum_abs<<','<<d.cap_abs<<','<<d.colon_ii_len<<','<<d.colon_sum_len<<'|';
+    for(int i=0;i<16;i++) o<<d.sr[i]<<',';
+    o<<'|'; for(int i=0;i<16;i++) o<<d.cr[i]<<',';
+    o<<'|'; for(int i=0;i<4;i++) o<<d.colhist[i]<<',';
+    return o.str();
+}
+
+struct Ops {
+    unordered_map<Key,int,KeyHash> idx;
+    vector<Module> mods;
+    vector<Mat> duals;
+    vector<Descriptor> desc;
+    vector<int> pi_idx;
+    int add(Mat const&H){
+        Key k=keyOf(H); auto it=idx.find(k); if(it!=idx.end()) return it->second;
+        int id=mods.size(); idx.emplace(k,id); mods.push_back(makeModule(H));
+        duals.push_back(dualScaled(H));
+        desc.push_back(Descriptor{}); pi_idx.push_back(-1);
+        return id;
+    }
+};
+static double nowsec(){ using namespace chrono; return duration<double>(steady_clock::now().time_since_epoch()).count(); }
+
+static string solveOne(int p,int e,int Hv[3][3]){
+    Ops ops;
+    { vector<array<i64,D>> rows; array<i64,D> evec{}; evec[D-1]=1; rows.push_back(evec); ops.add(canonical(rows)); }
+    for(int c=0;c<3;c++){
+        array<i64,D> g1{}, g2{};
+        for(int i=0;i<3;i++) g1[i]=(i64)((P*Hv[i][c])%N);
+        g1[D-1]=1; g2[D-2]=P;
+        vector<array<i64,D>> rows{g1,g2};
+        ops.add(canonical(rows));
+    }
+    auto &mods=ops.mods; auto &desc=ops.desc;
+    int i=0; long long pairs=0;
+    while(i<(int)mods.size()){
+        Module Am=mods[i];
+        Mat piH=pmulMat(Am);
+        int pid=ops.add(piH); ops.pi_idx[i]=pid;
+        for(int j=0;j<=i;j++){
+            Module Aj=mods[j];
+            int sid,cid;
+            if(i==j){ sid=i; cid=i; }
+            else if(Am.size < Aj.size){
+                if(containsModule(Aj,Am)){ sid=j; cid=i; }
+                else { sid=ops.add(sumMat(Am,Aj)); cid=ops.add(capMat(Am,Aj,nullptr,&ops.duals[j])); }
+            } else if(Aj.size < Am.size){
+                if(containsModule(Am,Aj)){ sid=i; cid=j; }
+                else { sid=ops.add(sumMat(Am,Aj)); cid=ops.add(capMat(Am,Aj,nullptr,&ops.duals[j])); }
+            } else {
+                sid=ops.add(sumMat(Am,Aj)); cid=ops.add(capMat(Am,Aj,nullptr,&ops.duals[j]));
+            }
+            // update descriptor rows
+            int sexp=ops.mods[sid].size_exp, cexp=ops.mods[cid].size_exp;
+            // helper lambda update row r for pair (r,other) with results sid,cid and absorption if result==r
+            auto upd=[&](int r,int other){
+                desc[r].sr[sexp]++; desc[r].cr[cexp]++;
+                if(sid==r) desc[r].sum_abs++;
+                if(cid==r) desc[r].cap_abs++;
+                // colon(A_r, A_other)
+                int k1=colonVal(ops.mods[r],ops.mods[other]);
+                long long len1=1; for(int z=0;z<E-k1;z++) len1*=P;
+                desc[r].colon_sum_len+=len1; desc[r].colhist[k1]++;
+            };
+            if(i==j) upd(i,i);
+            else { upd(i,j); upd(j,i); }
+            pairs++;
+        }
+        i++;
+    }
+    int n=mods.size();
+    // fill pi-dependent fields
+    for(int k=0;k<n;k++){
+        int pc=ops.pi_idx[k]; desc[k].si=mods[k].size_exp; desc[k].spi=mods[pc].size_exp;
+        desc[k].colon_ii_len=N;
+    }
+    vector<map<int,int>> pre(n);
+    vector<int> pi_ct(n,0);
+    for(int j=0;j<n;j++){ int t=ops.pi_idx[j]; pi_ct[t]++; pre[t][mods[j].size_exp]++; }
+    vector<string> items; items.reserve(n);
+    for(int k=0;k<n;k++){
+        desc[k].pi_ct=pi_ct[k];
+        desc[k].pre.clear(); for(auto &kv:pre[k]) desc[k].pre.push_back({kv.first,kv.second});
+        items.push_back(serDesc(desc[k]));
+    }
+    sort(items.begin(),items.end());
+    // sizes_sorted encoded as histogram by exponent
+    array<int,16> sizes_ct{}; for(auto&m:mods) sizes_ct[m.size_exp]++;
+    string canon;
+    canon += "N="+to_string(n)+";S=";
+    for(int z=0;z<16;z++){ canon+=to_string(sizes_ct[z]); canon+=','; }
+    canon+=";D="+to_string(n)+";";
+    for(auto&it:items){ canon+=it; canon+='\n'; }
+    return to_string(n)+" "+sha256hex(canon);
+}
+int main(int argc,char**argv){
+    if(argc<4){ cerr<<"usage: input output threads\\n"; return 1; }
+    // args: p e input output [threads]? Use argv[1]=p argv[2]=e argv[3]=input argv[4]=output
+    int p=atoi(argv[1]), e=atoi(argv[2]);
+    P=p; E=e; N=1; for(int i=0;i<E;i++) N*=P; Q=N/P;
+    if(argc<5){ cerr<<"usage: p e input output [threads]\\n"; return 1; }
+    string inf=argv[3], outf=argv[4]; int threads=argc>5?atoi(argv[5]):8;
+    vector<pair<string,array<int,9>>> tasks;
+    { ifstream f(inf); string line; while(getline(f,line)){ if(line.empty()) continue; istringstream ss(line); string id; ss>>id; array<int,9> a; for(int k=0;k<9;k++) ss>>a[k]; tasks.push_back({id,a}); } }
+    vector<string> results(tasks.size());
+    atomic<int> nxt{0};
+    vector<thread> ths;
+    for(int t=0;t<threads;t++) ths.emplace_back([&](){
+        while(true){ int idx=nxt.fetch_add(1); if(idx>=(int)tasks.size()) break;
+            int Hv[3][3]; for(int k=0;k<9;k++) Hv[k/3][k%3]=tasks[idx].second[k];
+            results[idx]=tasks[idx].first+" "+solveOne(p,e,Hv);
+        }
+    });
+    for(auto&t:ths) t.join();
+    ofstream of(outf); for(auto&r:results) of<<r<<"\n";
+    return 0;
+}

@@ -1,0 +1,5 @@
+// R25 corregida: criterio caracteristico de la parte mansa
+// R24 p=5: {"n_subgrupos": 120, "n_pasan": 24, "n_fallan": 96, "pasados_por_label4": {"1": 8, "C2^2": 8, "C4^2": 8}, "pasan_ordenes": {"1": 1, "4": 1, "5": 6, "16": 1, "20": 6, "25": 1, "80": 6, "100": 1, "400": 1}, "H5_ordenes_todos": {"1": 15, "5": 90, "25": 15}, "equivalencia_label4_caracteristico": true, "independencia_H5": true, "consistencia_saturado": true, "beta_sat_cero": true, "rect_wc_igual_passed": true, "H4_orden_consistente": true, "H4_subgrupos_caracteristicos": ["1", "C2^2=2G", "C4^2=G"]}
+// R23 R5/Z27: {"n_subgrupos": 30, "n_pasan": 12, "n_fallan": 18, "pasados_por_H2": {"1": 6, "C2^2": 6}, "equivalencia_H2_caracteristico": true, "independencia_H3": true, "H2_subgrupos_caracteristicos": ["1", "C2^2=G (2G=1)"]}
+// unificado: {"criterio": "rect∧wc ⇔ H_{p'} caracteristico en P(C_{p'}^3); H_p arbitrario", "R24_p5_pasan": "24/120", "R23_r5_pasan": "12/30", "R24_equivalencia": true, "R23_equivalencia": true, "R24_indep_H5": true, "R23_indep_H3": true}
+// ALL_CHECKS_PASSED

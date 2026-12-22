@@ -1,0 +1,4784 @@
+{
+ "meta": {
+  "ronda": 24,
+  "fecha": "2026-12-22",
+  "tema": "frontera mansa p=5, clases R16 y bloques en (5,2,3)",
+  "depende_de": [
+   "ronda23",
+   "ronda22",
+   "ronda16"
+  ]
+ },
+ "universo_523": {
+  "p": 5,
+  "K": 2,
+  "m": 3,
+  "q": 25,
+  "n_forms": 2607,
+  "n_clases_r16": 72,
+  "class_sizes": {
+   "1": 6,
+   "3": 10,
+   "4": 1,
+   "6": 7,
+   "9": 5,
+   "12": 12,
+   "13": 1,
+   "15": 1,
+   "18": 2,
+   "24": 2,
+   "30": 1,
+   "36": 4,
+   "45": 3,
+   "48": 5,
+   "60": 2,
+   "90": 3,
+   "135": 2,
+   "150": 1,
+   "180": 3,
+   "325": 1
+  },
+  "D_vis_hist": {
+   "0|0|0": 1,
+   "0|0|1": 31,
+   "0|0|2": 775,
+   "0|1|2": 961,
+   "0|2|2": 775,
+   "1|2|2": 63,
+   "2|2|2": 1
+  },
+  "saturado_775": 775,
+  "diag_Delta_U25_trivial": true,
+  "proj_U25_orden": 400,
+  "proj_kernel_no_trivial": true,
+  "n_bloques_R16": 2186,
+  "block_sizes": {
+   "1": 2079,
+   "3": 6,
+   "4": 96,
+   "6": 1,
+   "24": 3,
+   "48": 1
+  },
+  "n_bloques_saturado": 703
+ },
+ "grupos_puros_C4_2": [
+  {
+   "orden_efectivo": 1,
+   "orbit_sizes_2607": {
+    "1": 2607
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 1,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 2186,
+    "pares_bloque_g_preservados": 2186,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/2186",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 2186
+    },
+    "pares_dentro_bloque_total": 2565,
+    "pares_dentro_bloque_preservados": 2565,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 2607,
+     "V": 4793,
+     "E": 2607,
+     "C": 2186,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": true,
+     "all_weight_const": true,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_1_w_1": 2079,
+      "K_1_24_w_1": 3,
+      "K_1_3_w_1": 6,
+      "K_1_4_w_1": 96,
+      "K_1_48_w_1": 1,
+      "K_1_6_w_1": 1
+     },
+     "hist_b_o": {
+      "1,1": 2079,
+      "1,3": 6,
+      "1,4": 96,
+      "1,6": 1,
+      "1,24": 3,
+      "1,48": 1
+     },
+     "hist_component_weights": {
+      "1": 2186
+     },
+     "edge_weights": {
+      "1": 2607
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 775,
+     "V": 1478,
+     "E": 775,
+     "C": 703,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": true,
+     "all_weight_const": true,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_1_w_1": 700,
+      "K_1_24_w_1": 1,
+      "K_1_3_w_1": 1,
+      "K_1_48_w_1": 1
+     },
+     "hist_b_o": {
+      "1,1": 700,
+      "1,3": 1,
+      "1,24": 1,
+      "1,48": 1
+     },
+     "hist_component_weights": {
+      "1": 703
+     },
+     "edge_weights": {
+      "1": 775
+     },
+     "sum_weights": 775
+    }
+   },
+   "tipo": "1",
+   "label": "1",
+   "coords_Z4^2": [
+    [
+     0,
+     0
+    ]
+   ],
+   "tame_proj": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 2,
+   "orbit_sizes_2607": {
+    "1": 135,
+    "2": 1236
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 2,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 4372,
+    "pares_bloque_g_preservados": 4372,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/4372",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 4372
+    },
+    "pares_dentro_bloque_total": 5130,
+    "pares_dentro_bloque_preservados": 5130,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 1371,
+     "V": 3557,
+     "E": 2495,
+     "C": 1158,
+     "beta": 96,
+     "beta_poly": 96,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 32,
+     "component_types": {
+      "K_1_1_w_1": 87,
+      "K_1_16_w_mixed": 3,
+      "K_1_2_w_2": 32,
+      "K_1_24_w_2": 1,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_2_1_w_1": 996,
+      "K_2_4_w_1": 32
+     },
+     "hist_b_o": {
+      "1,1": 87,
+      "1,2": 32,
+      "1,3": 6,
+      "1,6": 1,
+      "1,16": 3,
+      "1,24": 1,
+      "2,1": 996,
+      "2,4": 32
+     },
+     "hist_component_weights": {
+      "1": 1122,
+      "2": 33
+     },
+     "edge_weights": {
+      "1": 2383,
+      "2": 112
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 403,
+     "V": 1106,
+     "E": 743,
+     "C": 363,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_1_w_1": 20,
+      "K_1_16_w_mixed": 1,
+      "K_1_24_w_2": 1,
+      "K_1_3_w_1": 1,
+      "K_2_1_w_1": 340
+     },
+     "hist_b_o": {
+      "1,1": 20,
+      "1,3": 1,
+      "1,16": 1,
+      "1,24": 1,
+      "2,1": 340
+     },
+     "hist_component_weights": {
+      "1": 361,
+      "2": 1
+     },
+     "edge_weights": {
+      "1": 711,
+      "2": 32
+     },
+     "sum_weights": 775
+    }
+   },
+   "tipo": "C2_line",
+   "label": "C2_line<0,2>",
+   "coords_Z4^2": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "tame_proj": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 2,
+   "orbit_sizes_2607": {
+    "1": 135,
+    "2": 1236
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 2,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 4372,
+    "pares_bloque_g_preservados": 4372,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/4372",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 4372
+    },
+    "pares_dentro_bloque_total": 5130,
+    "pares_dentro_bloque_preservados": 5130,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 1371,
+     "V": 3557,
+     "E": 2495,
+     "C": 1158,
+     "beta": 96,
+     "beta_poly": 96,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 32,
+     "component_types": {
+      "K_1_1_w_1": 87,
+      "K_1_16_w_mixed": 3,
+      "K_1_2_w_2": 32,
+      "K_1_24_w_2": 1,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_2_1_w_1": 996,
+      "K_2_4_w_1": 32
+     },
+     "hist_b_o": {
+      "1,1": 87,
+      "1,2": 32,
+      "1,3": 6,
+      "1,6": 1,
+      "1,16": 3,
+      "1,24": 1,
+      "2,1": 996,
+      "2,4": 32
+     },
+     "hist_component_weights": {
+      "1": 1122,
+      "2": 33
+     },
+     "edge_weights": {
+      "1": 2383,
+      "2": 112
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 403,
+     "V": 1106,
+     "E": 743,
+     "C": 363,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_1_w_1": 20,
+      "K_1_16_w_mixed": 1,
+      "K_1_24_w_2": 1,
+      "K_1_3_w_1": 1,
+      "K_2_1_w_1": 340
+     },
+     "hist_b_o": {
+      "1,1": 20,
+      "1,3": 1,
+      "1,16": 1,
+      "1,24": 1,
+      "2,1": 340
+     },
+     "hist_component_weights": {
+      "1": 361,
+      "2": 1
+     },
+     "edge_weights": {
+      "1": 711,
+      "2": 32
+     },
+     "sum_weights": 775
+    }
+   },
+   "tipo": "C2_line",
+   "label": "C2_line<2,0>",
+   "coords_Z4^2": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "tame_proj": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 2,
+   "orbit_sizes_2607": {
+    "1": 135,
+    "2": 1236
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 2,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 4372,
+    "pares_bloque_g_preservados": 4372,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/4372",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 4372
+    },
+    "pares_dentro_bloque_total": 5130,
+    "pares_dentro_bloque_preservados": 5130,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 1371,
+     "V": 3557,
+     "E": 2495,
+     "C": 1158,
+     "beta": 96,
+     "beta_poly": 96,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 32,
+     "component_types": {
+      "K_1_1_w_1": 87,
+      "K_1_16_w_mixed": 3,
+      "K_1_2_w_2": 32,
+      "K_1_24_w_2": 1,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_2_1_w_1": 996,
+      "K_2_4_w_1": 32
+     },
+     "hist_b_o": {
+      "1,1": 87,
+      "1,2": 32,
+      "1,3": 6,
+      "1,6": 1,
+      "1,16": 3,
+      "1,24": 1,
+      "2,1": 996,
+      "2,4": 32
+     },
+     "hist_component_weights": {
+      "1": 1122,
+      "2": 33
+     },
+     "edge_weights": {
+      "1": 2383,
+      "2": 112
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 403,
+     "V": 1106,
+     "E": 743,
+     "C": 363,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_1_w_1": 20,
+      "K_1_16_w_mixed": 1,
+      "K_1_24_w_2": 1,
+      "K_1_3_w_1": 1,
+      "K_2_1_w_1": 340
+     },
+     "hist_b_o": {
+      "1,1": 20,
+      "1,3": 1,
+      "1,16": 1,
+      "1,24": 1,
+      "2,1": 340
+     },
+     "hist_component_weights": {
+      "1": 361,
+      "2": 1
+     },
+     "edge_weights": {
+      "1": 711,
+      "2": 32
+     },
+     "sum_weights": 775
+    }
+   },
+   "tipo": "C2_line",
+   "label": "C2_line<2,2>",
+   "coords_Z4^2": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "tame_proj": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 4,
+   "orbit_sizes_2607": {
+    "1": 135,
+    "4": 618
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 4,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 8744,
+    "pares_bloque_g_preservados": 8744,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/8744",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 8744
+    },
+    "pares_dentro_bloque_total": 10260,
+    "pares_dentro_bloque_preservados": 10260,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 753,
+     "V": 2939,
+     "E": 2439,
+     "C": 644,
+     "beta": 144,
+     "beta_poly": 144,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 16,
+     "component_types": {
+      "K_1_1_w_1": 87,
+      "K_1_1_w_4": 32,
+      "K_1_12_w_mixed": 3,
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_4_1_w_1": 498,
+      "K_4_4_w_1": 16
+     },
+     "hist_b_o": {
+      "1,1": 119,
+      "1,3": 6,
+      "1,6": 1,
+      "1,12": 4,
+      "4,1": 498,
+      "4,4": 16
+     },
+     "hist_component_weights": {
+      "1": 608,
+      "4": 33
+     },
+     "edge_weights": {
+      "1": 2383,
+      "4": 56
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 217,
+     "V": 920,
+     "E": 727,
+     "C": 193,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_1_w_1": 20,
+      "K_1_12_w_mixed": 1,
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 1,
+      "K_4_1_w_1": 170
+     },
+     "hist_b_o": {
+      "1,1": 20,
+      "1,3": 1,
+      "1,12": 2,
+      "4,1": 170
+     },
+     "hist_component_weights": {
+      "1": 191,
+      "4": 1
+     },
+     "edge_weights": {
+      "1": 711,
+      "4": 16
+     },
+     "sum_weights": 775
+    }
+   },
+   "tipo": "C4_line",
+   "label": "C4_line<0,1>",
+   "coords_Z4^2": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "tame_proj": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 4,
+   "orbit_sizes_2607": {
+    "1": 27,
+    "2": 162,
+    "4": 564
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 4,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 8744,
+    "pares_bloque_g_preservados": 8744,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/8744",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 8744
+    },
+    "pares_dentro_bloque_total": 10260,
+    "pares_dentro_bloque_preservados": 10260,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 753,
+     "V": 2939,
+     "E": 2343,
+     "C": 644,
+     "beta": 48,
+     "beta_poly": 48,
+     "beta_eq_poly": true,
+     "all_rectangular": true,
+     "all_weight_const": true,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 48,
+     "component_types": {
+      "K_1_1_w_1": 3,
+      "K_1_12_w_2": 3,
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_2_1_w_1": 126,
+      "K_2_2_w_2": 48,
+      "K_4_1_w_1": 456
+     },
+     "hist_b_o": {
+      "1,1": 3,
+      "1,3": 6,
+      "1,6": 1,
+      "1,12": 4,
+      "2,1": 126,
+      "2,2": 48,
+      "4,1": 456
+     },
+     "hist_component_weights": {
+      "1": 592,
+      "2": 51,
+      "4": 1
+     },
+     "edge_weights": {
+      "1": 2103,
+      "2": 228,
+      "4": 12
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 217,
+     "V": 920,
+     "E": 727,
+     "C": 193,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": true,
+     "all_weight_const": true,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_12_w_2": 1,
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 1,
+      "K_2_1_w_1": 30,
+      "K_4_1_w_1": 160
+     },
+     "hist_b_o": {
+      "1,3": 1,
+      "1,12": 2,
+      "2,1": 30,
+      "4,1": 160
+     },
+     "hist_component_weights": {
+      "1": 191,
+      "2": 1,
+      "4": 1
+     },
+     "edge_weights": {
+      "1": 703,
+      "2": 12,
+      "4": 12
+     },
+     "sum_weights": 775
+    }
+   },
+   "tipo": "C2^2",
+   "label": "C2^2",
+   "coords_Z4^2": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "tame_proj": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 4,
+   "orbit_sizes_2607": {
+    "1": 27,
+    "2": 54,
+    "4": 618
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 4,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 8744,
+    "pares_bloque_g_preservados": 8744,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/8744",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 8744
+    },
+    "pares_dentro_bloque_total": 10260,
+    "pares_dentro_bloque_preservados": 10260,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 699,
+     "V": 2885,
+     "E": 2459,
+     "C": 586,
+     "beta": 160,
+     "beta_poly": 160,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 32,
+     "component_types": {
+      "K_1_1_w_1": 3,
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_1_8_w_mixed": 3,
+      "K_2_1_w_1": 42,
+      "K_2_2_w_2": 16,
+      "K_4_1_w_1": 498,
+      "K_4_4_w_1": 16
+     },
+     "hist_b_o": {
+      "1,1": 3,
+      "1,3": 6,
+      "1,6": 1,
+      "1,8": 3,
+      "1,12": 1,
+      "2,1": 42,
+      "2,2": 16,
+      "4,1": 498,
+      "4,4": 16
+     },
+     "hist_component_weights": {
+      "1": 566,
+      "2": 16,
+      "4": 1
+     },
+     "edge_weights": {
+      "1": 2359,
+      "2": 76,
+      "4": 24
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 203,
+     "V": 906,
+     "E": 723,
+     "C": 183,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 1,
+      "K_1_8_w_mixed": 1,
+      "K_2_1_w_1": 10,
+      "K_4_1_w_1": 170
+     },
+     "hist_b_o": {
+      "1,3": 1,
+      "1,8": 1,
+      "1,12": 1,
+      "2,1": 10,
+      "4,1": 170
+     },
+     "hist_component_weights": {
+      "1": 181,
+      "4": 1
+     },
+     "edge_weights": {
+      "1": 703,
+      "2": 4,
+      "4": 16
+     },
+     "sum_weights": 775
+    }
+   },
+   "tipo": "C4_line",
+   "label": "C4_line<2,1>",
+   "coords_Z4^2": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "tame_proj": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 4,
+   "orbit_sizes_2607": {
+    "1": 135,
+    "4": 618
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 4,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 8744,
+    "pares_bloque_g_preservados": 8744,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/8744",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 8744
+    },
+    "pares_dentro_bloque_total": 10260,
+    "pares_dentro_bloque_preservados": 10260,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 753,
+     "V": 2939,
+     "E": 2439,
+     "C": 644,
+     "beta": 144,
+     "beta_poly": 144,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 16,
+     "component_types": {
+      "K_1_1_w_1": 87,
+      "K_1_1_w_4": 32,
+      "K_1_12_w_mixed": 3,
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_4_1_w_1": 498,
+      "K_4_4_w_1": 16
+     },
+     "hist_b_o": {
+      "1,1": 119,
+      "1,3": 6,
+      "1,6": 1,
+      "1,12": 4,
+      "4,1": 498,
+      "4,4": 16
+     },
+     "hist_component_weights": {
+      "1": 608,
+      "4": 33
+     },
+     "edge_weights": {
+      "1": 2383,
+      "4": 56
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 217,
+     "V": 920,
+     "E": 727,
+     "C": 193,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_1_w_1": 20,
+      "K_1_12_w_mixed": 1,
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 1,
+      "K_4_1_w_1": 170
+     },
+     "hist_b_o": {
+      "1,1": 20,
+      "1,3": 1,
+      "1,12": 2,
+      "4,1": 170
+     },
+     "hist_component_weights": {
+      "1": 191,
+      "4": 1
+     },
+     "edge_weights": {
+      "1": 711,
+      "4": 16
+     },
+     "sum_weights": 775
+    }
+   },
+   "tipo": "C4_line",
+   "label": "C4_line<1,0>",
+   "coords_Z4^2": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "tame_proj": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 4,
+   "orbit_sizes_2607": {
+    "1": 135,
+    "4": 618
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 4,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 8744,
+    "pares_bloque_g_preservados": 8744,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/8744",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 8744
+    },
+    "pares_dentro_bloque_total": 10260,
+    "pares_dentro_bloque_preservados": 10260,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 753,
+     "V": 2939,
+     "E": 2439,
+     "C": 644,
+     "beta": 144,
+     "beta_poly": 144,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 16,
+     "component_types": {
+      "K_1_1_w_1": 87,
+      "K_1_1_w_4": 32,
+      "K_1_12_w_mixed": 3,
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_4_1_w_1": 498,
+      "K_4_4_w_1": 16
+     },
+     "hist_b_o": {
+      "1,1": 119,
+      "1,3": 6,
+      "1,6": 1,
+      "1,12": 4,
+      "4,1": 498,
+      "4,4": 16
+     },
+     "hist_component_weights": {
+      "1": 608,
+      "4": 33
+     },
+     "edge_weights": {
+      "1": 2383,
+      "4": 56
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 217,
+     "V": 920,
+     "E": 727,
+     "C": 193,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_1_w_1": 20,
+      "K_1_12_w_mixed": 1,
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 1,
+      "K_4_1_w_1": 170
+     },
+     "hist_b_o": {
+      "1,1": 20,
+      "1,3": 1,
+      "1,12": 2,
+      "4,1": 170
+     },
+     "hist_component_weights": {
+      "1": 191,
+      "4": 1
+     },
+     "edge_weights": {
+      "1": 711,
+      "4": 16
+     },
+     "sum_weights": 775
+    }
+   },
+   "tipo": "C4_line",
+   "label": "C4_line<1,1>",
+   "coords_Z4^2": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "tame_proj": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 4,
+   "orbit_sizes_2607": {
+    "1": 27,
+    "2": 54,
+    "4": 618
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 4,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 8744,
+    "pares_bloque_g_preservados": 8744,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/8744",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 8744
+    },
+    "pares_dentro_bloque_total": 10260,
+    "pares_dentro_bloque_preservados": 10260,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 699,
+     "V": 2885,
+     "E": 2459,
+     "C": 586,
+     "beta": 160,
+     "beta_poly": 160,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 32,
+     "component_types": {
+      "K_1_1_w_1": 3,
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_1_8_w_mixed": 3,
+      "K_2_1_w_1": 42,
+      "K_2_2_w_2": 16,
+      "K_4_1_w_1": 498,
+      "K_4_4_w_1": 16
+     },
+     "hist_b_o": {
+      "1,1": 3,
+      "1,3": 6,
+      "1,6": 1,
+      "1,8": 3,
+      "1,12": 1,
+      "2,1": 42,
+      "2,2": 16,
+      "4,1": 498,
+      "4,4": 16
+     },
+     "hist_component_weights": {
+      "1": 566,
+      "2": 16,
+      "4": 1
+     },
+     "edge_weights": {
+      "1": 2359,
+      "2": 76,
+      "4": 24
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 203,
+     "V": 906,
+     "E": 723,
+     "C": 183,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 1,
+      "K_1_8_w_mixed": 1,
+      "K_2_1_w_1": 10,
+      "K_4_1_w_1": 170
+     },
+     "hist_b_o": {
+      "1,3": 1,
+      "1,8": 1,
+      "1,12": 1,
+      "2,1": 10,
+      "4,1": 170
+     },
+     "hist_component_weights": {
+      "1": 181,
+      "4": 1
+     },
+     "edge_weights": {
+      "1": 703,
+      "2": 4,
+      "4": 16
+     },
+     "sum_weights": 775
+    }
+   },
+   "tipo": "C4_line",
+   "label": "C4_line<1,2>",
+   "coords_Z4^2": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "tame_proj": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 4,
+   "orbit_sizes_2607": {
+    "1": 27,
+    "2": 54,
+    "4": 618
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 4,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 8744,
+    "pares_bloque_g_preservados": 8744,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/8744",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 8744
+    },
+    "pares_dentro_bloque_total": 10260,
+    "pares_dentro_bloque_preservados": 10260,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 699,
+     "V": 2885,
+     "E": 2459,
+     "C": 586,
+     "beta": 160,
+     "beta_poly": 160,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 32,
+     "component_types": {
+      "K_1_1_w_1": 3,
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_1_8_w_mixed": 3,
+      "K_2_1_w_1": 42,
+      "K_2_2_w_2": 16,
+      "K_4_1_w_1": 498,
+      "K_4_4_w_1": 16
+     },
+     "hist_b_o": {
+      "1,1": 3,
+      "1,3": 6,
+      "1,6": 1,
+      "1,8": 3,
+      "1,12": 1,
+      "2,1": 42,
+      "2,2": 16,
+      "4,1": 498,
+      "4,4": 16
+     },
+     "hist_component_weights": {
+      "1": 566,
+      "2": 16,
+      "4": 1
+     },
+     "edge_weights": {
+      "1": 2359,
+      "2": 76,
+      "4": 24
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 203,
+     "V": 906,
+     "E": 723,
+     "C": 183,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 1,
+      "K_1_8_w_mixed": 1,
+      "K_2_1_w_1": 10,
+      "K_4_1_w_1": 170
+     },
+     "hist_b_o": {
+      "1,3": 1,
+      "1,8": 1,
+      "1,12": 1,
+      "2,1": 10,
+      "4,1": 170
+     },
+     "hist_component_weights": {
+      "1": 181,
+      "4": 1
+     },
+     "edge_weights": {
+      "1": 703,
+      "2": 4,
+      "4": 16
+     },
+     "sum_weights": 775
+    }
+   },
+   "tipo": "C4_line",
+   "label": "C4_line<1,3>",
+   "coords_Z4^2": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "tame_proj": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 8,
+   "orbit_sizes_2607": {
+    "1": 27,
+    "2": 54,
+    "4": 54,
+    "8": 282
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 8,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 17488,
+    "pares_bloque_g_preservados": 17488,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/17488",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 17488
+    },
+    "pares_dentro_bloque_total": 20520,
+    "pares_dentro_bloque_preservados": 20520,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 417,
+     "V": 2603,
+     "E": 2293,
+     "C": 358,
+     "beta": 48,
+     "beta_poly": 48,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 16,
+     "component_types": {
+      "K_1_1_w_1": 3,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_1_6_w_8": 1,
+      "K_1_8_w_mixed": 3,
+      "K_2_1_w_1": 42,
+      "K_2_1_w_4": 16,
+      "K_4_1_w_1": 42,
+      "K_4_2_w_2": 16,
+      "K_8_1_w_1": 228
+     },
+     "hist_b_o": {
+      "1,1": 3,
+      "1,3": 6,
+      "1,6": 2,
+      "1,8": 3,
+      "2,1": 58,
+      "4,1": 42,
+      "4,2": 16,
+      "8,1": 228
+     },
+     "hist_component_weights": {
+      "1": 322,
+      "2": 16,
+      "4": 16,
+      "8": 1
+     },
+     "edge_weights": {
+      "1": 2103,
+      "2": 140,
+      "4": 44,
+      "8": 6
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 117,
+     "V": 820,
+     "E": 717,
+     "C": 103,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_3_w_1": 1,
+      "K_1_6_w_8": 1,
+      "K_1_8_w_mixed": 1,
+      "K_2_1_w_1": 10,
+      "K_4_1_w_1": 10,
+      "K_8_1_w_1": 80
+     },
+     "hist_b_o": {
+      "1,3": 1,
+      "1,6": 1,
+      "1,8": 1,
+      "2,1": 10,
+      "4,1": 10,
+      "8,1": 80
+     },
+     "hist_component_weights": {
+      "1": 101,
+      "8": 1
+     },
+     "edge_weights": {
+      "1": 703,
+      "2": 4,
+      "4": 4,
+      "8": 6
+     },
+     "sum_weights": 775
+    }
+   },
+   "tipo": "C4xC2",
+   "label": "C4xC2<0,1;2,0>",
+   "coords_Z4^2": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "tame_proj": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 8,
+   "orbit_sizes_2607": {
+    "1": 27,
+    "2": 54,
+    "4": 54,
+    "8": 282
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 8,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 17488,
+    "pares_bloque_g_preservados": 17488,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/17488",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 17488
+    },
+    "pares_dentro_bloque_total": 20520,
+    "pares_dentro_bloque_preservados": 20520,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 417,
+     "V": 2603,
+     "E": 2293,
+     "C": 358,
+     "beta": 48,
+     "beta_poly": 48,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 16,
+     "component_types": {
+      "K_1_1_w_1": 3,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_1_6_w_8": 1,
+      "K_1_8_w_mixed": 3,
+      "K_2_1_w_1": 42,
+      "K_2_1_w_4": 16,
+      "K_4_1_w_1": 42,
+      "K_4_2_w_2": 16,
+      "K_8_1_w_1": 228
+     },
+     "hist_b_o": {
+      "1,1": 3,
+      "1,3": 6,
+      "1,6": 2,
+      "1,8": 3,
+      "2,1": 58,
+      "4,1": 42,
+      "4,2": 16,
+      "8,1": 228
+     },
+     "hist_component_weights": {
+      "1": 322,
+      "2": 16,
+      "4": 16,
+      "8": 1
+     },
+     "edge_weights": {
+      "1": 2103,
+      "2": 140,
+      "4": 44,
+      "8": 6
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 117,
+     "V": 820,
+     "E": 717,
+     "C": 103,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_3_w_1": 1,
+      "K_1_6_w_8": 1,
+      "K_1_8_w_mixed": 1,
+      "K_2_1_w_1": 10,
+      "K_4_1_w_1": 10,
+      "K_8_1_w_1": 80
+     },
+     "hist_b_o": {
+      "1,3": 1,
+      "1,6": 1,
+      "1,8": 1,
+      "2,1": 10,
+      "4,1": 10,
+      "8,1": 80
+     },
+     "hist_component_weights": {
+      "1": 101,
+      "8": 1
+     },
+     "edge_weights": {
+      "1": 703,
+      "2": 4,
+      "4": 4,
+      "8": 6
+     },
+     "sum_weights": 775
+    }
+   },
+   "tipo": "C4xC2",
+   "label": "C4xC2<0,2;1,0>",
+   "coords_Z4^2": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "tame_proj": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 8,
+   "orbit_sizes_2607": {
+    "1": 27,
+    "2": 54,
+    "4": 54,
+    "8": 282
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 8,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 17488,
+    "pares_bloque_g_preservados": 17488,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/17488",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 17488
+    },
+    "pares_dentro_bloque_total": 20520,
+    "pares_dentro_bloque_preservados": 20520,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 417,
+     "V": 2603,
+     "E": 2293,
+     "C": 358,
+     "beta": 48,
+     "beta_poly": 48,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 16,
+     "component_types": {
+      "K_1_1_w_1": 3,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_1_6_w_8": 1,
+      "K_1_8_w_mixed": 3,
+      "K_2_1_w_1": 42,
+      "K_2_1_w_4": 16,
+      "K_4_1_w_1": 42,
+      "K_4_2_w_2": 16,
+      "K_8_1_w_1": 228
+     },
+     "hist_b_o": {
+      "1,1": 3,
+      "1,3": 6,
+      "1,6": 2,
+      "1,8": 3,
+      "2,1": 58,
+      "4,1": 42,
+      "4,2": 16,
+      "8,1": 228
+     },
+     "hist_component_weights": {
+      "1": 322,
+      "2": 16,
+      "4": 16,
+      "8": 1
+     },
+     "edge_weights": {
+      "1": 2103,
+      "2": 140,
+      "4": 44,
+      "8": 6
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 117,
+     "V": 820,
+     "E": 717,
+     "C": 103,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_3_w_1": 1,
+      "K_1_6_w_8": 1,
+      "K_1_8_w_mixed": 1,
+      "K_2_1_w_1": 10,
+      "K_4_1_w_1": 10,
+      "K_8_1_w_1": 80
+     },
+     "hist_b_o": {
+      "1,3": 1,
+      "1,6": 1,
+      "1,8": 1,
+      "2,1": 10,
+      "4,1": 10,
+      "8,1": 80
+     },
+     "hist_component_weights": {
+      "1": 101,
+      "8": 1
+     },
+     "edge_weights": {
+      "1": 703,
+      "2": 4,
+      "4": 4,
+      "8": 6
+     },
+     "sum_weights": 775
+    }
+   },
+   "tipo": "C4xC2",
+   "label": "C4xC2<0,2;1,1>",
+   "coords_Z4^2": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "tame_proj": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     3
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 16,
+   "orbit_sizes_2607": {
+    "1": 27,
+    "4": 81,
+    "16": 141
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 16,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 34976,
+    "pares_bloque_g_preservados": 34976,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/34976",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 34976
+    },
+    "pares_dentro_bloque_total": 41040,
+    "pares_dentro_bloque_preservados": 41040,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 249,
+     "V": 2435,
+     "E": 2220,
+     "C": 215,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": true,
+     "all_weight_const": true,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_1_w_1": 3,
+      "K_1_3_w_1": 6,
+      "K_1_3_w_16": 1,
+      "K_1_6_w_1": 1,
+      "K_1_6_w_4": 3,
+      "K_16_1_w_1": 114,
+      "K_4_1_w_1": 63,
+      "K_4_1_w_4": 24
+     },
+     "hist_b_o": {
+      "1,1": 3,
+      "1,3": 7,
+      "1,6": 4,
+      "4,1": 87,
+      "16,1": 114
+     },
+     "hist_component_weights": {
+      "1": 187,
+      "4": 27,
+      "16": 1
+     },
+     "edge_weights": {
+      "1": 2103,
+      "4": 114,
+      "16": 3
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 67,
+     "V": 770,
+     "E": 712,
+     "C": 58,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": true,
+     "all_weight_const": true,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_3_w_1": 1,
+      "K_1_3_w_16": 1,
+      "K_1_6_w_4": 1,
+      "K_16_1_w_1": 40,
+      "K_4_1_w_1": 15
+     },
+     "hist_b_o": {
+      "1,3": 2,
+      "1,6": 1,
+      "4,1": 15,
+      "16,1": 40
+     },
+     "hist_component_weights": {
+      "1": 56,
+      "4": 1,
+      "16": 1
+     },
+     "edge_weights": {
+      "1": 703,
+      "4": 6,
+      "16": 3
+     },
+     "sum_weights": 775
+    }
+   },
+   "tipo": "C4^2",
+   "label": "C4^2",
+   "coords_Z4^2": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "tame_proj": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ]
+  }
+ ],
+ "testigos_bockstein": [
+  {
+   "orden_efectivo": 25,
+   "orbit_sizes_2607": {
+    "1": 427,
+    "5": 276,
+    "25": 32
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 25,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 54650,
+    "pares_bloque_g_preservados": 54650,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/54650",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 54650
+    },
+    "pares_dentro_bloque_total": 64125,
+    "pares_dentro_bloque_preservados": 64125,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 735,
+     "V": 2921,
+     "E": 2607,
+     "C": 458,
+     "beta": 144,
+     "beta_poly": 144,
+     "beta_eq_poly": true,
+     "all_rectangular": true,
+     "all_weight_const": true,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 12,
+     "component_types": {
+      "K_1_1_w_1": 139,
+      "K_1_24_w_1": 3,
+      "K_1_3_w_1": 6,
+      "K_1_4_w_1": 36,
+      "K_1_48_w_1": 1,
+      "K_1_6_w_1": 1,
+      "K_25_1_w_1": 32,
+      "K_5_1_w_1": 228,
+      "K_5_4_w_1": 12
+     },
+     "hist_b_o": {
+      "1,1": 139,
+      "1,3": 6,
+      "1,4": 36,
+      "1,6": 1,
+      "1,24": 3,
+      "1,48": 1,
+      "5,1": 228,
+      "5,4": 12,
+      "25,1": 32
+     },
+     "hist_component_weights": {
+      "1": 458
+     },
+     "edge_weights": {
+      "1": 2607
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 151,
+     "V": 854,
+     "E": 775,
+     "C": 79,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": true,
+     "all_weight_const": true,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_24_w_1": 1,
+      "K_1_3_w_1": 1,
+      "K_1_48_w_1": 1,
+      "K_25_1_w_1": 16,
+      "K_5_1_w_1": 60
+     },
+     "hist_b_o": {
+      "1,3": 1,
+      "1,24": 1,
+      "1,48": 1,
+      "5,1": 60,
+      "25,1": 16
+     },
+     "hist_component_weights": {
+      "1": 79
+     },
+     "edge_weights": {
+      "1": 775
+     },
+     "sum_weights": 775
+    }
+   },
+   "label": "B_puro=P(C5^3)",
+   "descripcion": "C5^2 puro (H4=1, H5=C5^2)",
+   "tame_proj_coords": [
+    [
+     0,
+     0
+    ]
+   ],
+   "bockstein_proj_coords": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 50,
+   "orbit_sizes_2607": {
+    "1": 75,
+    "2": 176,
+    "5": 12,
+    "10": 132,
+    "50": 16
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 50,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 109300,
+    "pares_bloque_g_preservados": 109300,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/109300",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 109300
+    },
+    "pares_dentro_bloque_total": 128250,
+    "pares_dentro_bloque_preservados": 128250,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 411,
+     "V": 2597,
+     "E": 2495,
+     "C": 262,
+     "beta": 160,
+     "beta_poly": 160,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 20,
+     "component_types": {
+      "K_1_1_w_1": 27,
+      "K_1_16_w_mixed": 3,
+      "K_1_2_w_2": 12,
+      "K_1_24_w_2": 1,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_10_1_w_1": 108,
+      "K_10_4_w_1": 4,
+      "K_2_1_w_1": 56,
+      "K_2_4_w_1": 12,
+      "K_5_1_w_1": 12,
+      "K_5_2_w_2": 4,
+      "K_50_1_w_1": 16
+     },
+     "hist_b_o": {
+      "1,1": 27,
+      "1,2": 12,
+      "1,3": 6,
+      "1,6": 1,
+      "1,16": 3,
+      "1,24": 1,
+      "2,1": 56,
+      "2,4": 12,
+      "5,1": 12,
+      "5,2": 4,
+      "10,1": 108,
+      "10,4": 4,
+      "50,1": 16
+     },
+     "hist_component_weights": {
+      "1": 242,
+      "2": 17
+     },
+     "edge_weights": {
+      "1": 2383,
+      "2": 112
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 83,
+     "V": 786,
+     "E": 743,
+     "C": 43,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_16_w_mixed": 1,
+      "K_1_24_w_2": 1,
+      "K_1_3_w_1": 1,
+      "K_10_1_w_1": 28,
+      "K_5_1_w_1": 4,
+      "K_50_1_w_1": 8
+     },
+     "hist_b_o": {
+      "1,3": 1,
+      "1,16": 1,
+      "1,24": 1,
+      "5,1": 4,
+      "10,1": 28,
+      "50,1": 8
+     },
+     "hist_component_weights": {
+      "1": 41,
+      "2": 1
+     },
+     "edge_weights": {
+      "1": 711,
+      "2": 32
+     },
+     "sum_weights": 775
+    }
+   },
+   "label": "C2_line_x_C5^2",
+   "descripcion": "L_C2(2,0) x C5^2",
+   "tame_proj_coords": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "bockstein_proj_coords": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 100,
+   "orbit_sizes_2607": {
+    "1": 27,
+    "2": 72,
+    "4": 64,
+    "10": 18,
+    "20": 60,
+    "100": 8
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 100,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 218600,
+    "pares_bloque_g_preservados": 218600,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/218600",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 218600
+    },
+    "pares_dentro_bloque_total": 256500,
+    "pares_dentro_bloque_preservados": 256500,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 249,
+     "V": 2435,
+     "E": 2343,
+     "C": 164,
+     "beta": 72,
+     "beta_poly": 72,
+     "beta_eq_poly": true,
+     "all_rectangular": true,
+     "all_weight_const": true,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 24,
+     "component_types": {
+      "K_1_1_w_1": 3,
+      "K_1_12_w_2": 3,
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_10_1_w_1": 18,
+      "K_10_2_w_2": 6,
+      "K_100_1_w_1": 8,
+      "K_2_1_w_1": 36,
+      "K_2_2_w_2": 18,
+      "K_20_1_w_1": 48,
+      "K_4_1_w_1": 16
+     },
+     "hist_b_o": {
+      "1,1": 3,
+      "1,3": 6,
+      "1,6": 1,
+      "1,12": 4,
+      "2,1": 36,
+      "2,2": 18,
+      "4,1": 16,
+      "10,1": 18,
+      "10,2": 6,
+      "20,1": 48,
+      "100,1": 8
+     },
+     "hist_component_weights": {
+      "1": 136,
+      "2": 27,
+      "4": 1
+     },
+     "edge_weights": {
+      "1": 2103,
+      "2": 228,
+      "4": 12
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 49,
+     "V": 752,
+     "E": 727,
+     "C": 25,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": true,
+     "all_weight_const": true,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_12_w_2": 1,
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 1,
+      "K_10_1_w_1": 6,
+      "K_100_1_w_1": 4,
+      "K_20_1_w_1": 12
+     },
+     "hist_b_o": {
+      "1,3": 1,
+      "1,12": 2,
+      "10,1": 6,
+      "20,1": 12,
+      "100,1": 4
+     },
+     "hist_component_weights": {
+      "1": 23,
+      "2": 1,
+      "4": 1
+     },
+     "edge_weights": {
+      "1": 703,
+      "2": 12,
+      "4": 12
+     },
+     "sum_weights": 775
+    }
+   },
+   "label": "C2^2_x_C5^2",
+   "descripcion": "C2^2 x C5^2",
+   "tame_proj_coords": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "bockstein_proj_coords": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 100,
+   "orbit_sizes_2607": {
+    "1": 75,
+    "4": 88,
+    "5": 12,
+    "20": 66,
+    "100": 8
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 100,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 218600,
+    "pares_bloque_g_preservados": 218600,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/218600",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 218600
+    },
+    "pares_dentro_bloque_total": 256500,
+    "pares_dentro_bloque_preservados": 256500,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 249,
+     "V": 2435,
+     "E": 2439,
+     "C": 164,
+     "beta": 168,
+     "beta_poly": 168,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 8,
+     "component_types": {
+      "K_1_1_w_1": 27,
+      "K_1_1_w_4": 12,
+      "K_1_12_w_mixed": 3,
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_100_1_w_1": 8,
+      "K_20_1_w_1": 54,
+      "K_20_4_w_1": 2,
+      "K_4_1_w_1": 28,
+      "K_4_4_w_1": 6,
+      "K_5_1_w_1": 12,
+      "K_5_1_w_4": 4
+     },
+     "hist_b_o": {
+      "1,1": 39,
+      "1,3": 6,
+      "1,6": 1,
+      "1,12": 4,
+      "4,1": 28,
+      "4,4": 6,
+      "5,1": 16,
+      "20,1": 54,
+      "20,4": 2,
+      "100,1": 8
+     },
+     "hist_component_weights": {
+      "1": 144,
+      "4": 17
+     },
+     "edge_weights": {
+      "1": 2383,
+      "4": 56
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 49,
+     "V": 752,
+     "E": 727,
+     "C": 25,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_12_w_mixed": 1,
+      "K_1_12_w_4": 1,
+      "K_1_3_w_1": 1,
+      "K_100_1_w_1": 4,
+      "K_20_1_w_1": 14,
+      "K_5_1_w_1": 4
+     },
+     "hist_b_o": {
+      "1,3": 1,
+      "1,12": 2,
+      "5,1": 4,
+      "20,1": 14,
+      "100,1": 4
+     },
+     "hist_component_weights": {
+      "1": 23,
+      "4": 1
+     },
+     "edge_weights": {
+      "1": 711,
+      "4": 16
+     },
+     "sum_weights": 775
+    }
+   },
+   "label": "C4_line_x_C5^2",
+   "descripcion": "L_C4(1,0) x C5^2",
+   "tame_proj_coords": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "bockstein_proj_coords": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 200,
+   "orbit_sizes_2607": {
+    "1": 27,
+    "2": 24,
+    "4": 24,
+    "8": 32,
+    "10": 6,
+    "20": 6,
+    "40": 30,
+    "200": 4
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 200,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 437200,
+    "pares_bloque_g_preservados": 437200,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/437200",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 437200
+    },
+    "pares_dentro_bloque_total": 513000,
+    "pares_dentro_bloque_preservados": 513000,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 153,
+     "V": 2339,
+     "E": 2293,
+     "C": 102,
+     "beta": 56,
+     "beta_poly": 56,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": false,
+     "n_nonstar_components": 8,
+     "component_types": {
+      "K_1_1_w_1": 3,
+      "K_1_3_w_1": 6,
+      "K_1_6_w_1": 1,
+      "K_1_6_w_8": 1,
+      "K_1_8_w_mixed": 3,
+      "K_10_1_w_1": 6,
+      "K_10_1_w_4": 2,
+      "K_2_1_w_1": 12,
+      "K_2_1_w_4": 6,
+      "K_20_1_w_1": 6,
+      "K_20_2_w_2": 2,
+      "K_200_1_w_1": 4,
+      "K_4_1_w_1": 12,
+      "K_4_2_w_2": 6,
+      "K_40_1_w_1": 24,
+      "K_8_1_w_1": 8
+     },
+     "hist_b_o": {
+      "1,1": 3,
+      "1,3": 6,
+      "1,6": 2,
+      "1,8": 3,
+      "2,1": 18,
+      "4,1": 12,
+      "4,2": 6,
+      "8,1": 8,
+      "10,1": 8,
+      "20,1": 6,
+      "20,2": 2,
+      "40,1": 24,
+      "200,1": 4
+     },
+     "hist_component_weights": {
+      "1": 82,
+      "2": 8,
+      "4": 8,
+      "8": 1
+     },
+     "edge_weights": {
+      "1": 2103,
+      "2": 140,
+      "4": 44,
+      "8": 6
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 29,
+     "V": 732,
+     "E": 717,
+     "C": 15,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": false,
+     "all_weight_const": false,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_3_w_1": 1,
+      "K_1_6_w_8": 1,
+      "K_1_8_w_mixed": 1,
+      "K_10_1_w_1": 2,
+      "K_20_1_w_1": 2,
+      "K_200_1_w_1": 2,
+      "K_40_1_w_1": 6
+     },
+     "hist_b_o": {
+      "1,3": 1,
+      "1,6": 1,
+      "1,8": 1,
+      "10,1": 2,
+      "20,1": 2,
+      "40,1": 6,
+      "200,1": 2
+     },
+     "hist_component_weights": {
+      "1": 13,
+      "8": 1
+     },
+     "edge_weights": {
+      "1": 703,
+      "2": 4,
+      "4": 4,
+      "8": 6
+     },
+     "sum_weights": 775
+    }
+   },
+   "label": "C4xC2_x_C5^2",
+   "descripcion": "C4xC2 x C5^2",
+   "tame_proj_coords": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "bockstein_proj_coords": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "orden_efectivo": 400,
+   "orbit_sizes_2607": {
+    "1": 27,
+    "4": 36,
+    "16": 16,
+    "20": 9,
+    "80": 15,
+    "400": 2
+   },
+   "sat_orbits_homogeneous": true,
+   "equivariancia_R16": {
+    "elementos_grupo": 400,
+    "bloques_total": 2186,
+    "pares_bloque_g_total": 874400,
+    "pares_bloque_g_preservados": 874400,
+    "fraccion_bloques_preservados": "1/1",
+    "tasa_ruptura": "0/874400",
+    "max_bloques_imagen": 1,
+    "hist_tamano_imagen": {
+     "1": 874400
+    },
+    "pares_dentro_bloque_total": 1026000,
+    "pares_dentro_bloque_preservados": 1026000,
+    "rupturas_ejemplos": []
+   },
+   "subsets": {
+    "universo_2607": {
+     "n_blocks": 2186,
+     "n_orbits": 105,
+     "V": 2291,
+     "E": 2220,
+     "C": 71,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": true,
+     "all_weight_const": true,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_1_w_1": 3,
+      "K_1_3_w_1": 6,
+      "K_1_3_w_16": 1,
+      "K_1_6_w_1": 1,
+      "K_1_6_w_4": 3,
+      "K_16_1_w_1": 4,
+      "K_20_1_w_1": 9,
+      "K_20_1_w_4": 3,
+      "K_4_1_w_1": 18,
+      "K_4_1_w_4": 9,
+      "K_400_1_w_1": 2,
+      "K_80_1_w_1": 12
+     },
+     "hist_b_o": {
+      "1,1": 3,
+      "1,3": 7,
+      "1,6": 4,
+      "4,1": 27,
+      "16,1": 4,
+      "20,1": 12,
+      "80,1": 12,
+      "400,1": 2
+     },
+     "hist_component_weights": {
+      "1": 55,
+      "4": 15,
+      "16": 1
+     },
+     "edge_weights": {
+      "1": 2103,
+      "4": 114,
+      "16": 3
+     },
+     "sum_weights": 2607
+    },
+    "saturado_775": {
+     "n_blocks": 703,
+     "n_orbits": 19,
+     "V": 722,
+     "E": 712,
+     "C": 10,
+     "beta": 0,
+     "beta_poly": 0,
+     "beta_eq_poly": true,
+     "all_rectangular": true,
+     "all_weight_const": true,
+     "all_complete_bipartite": true,
+     "star_forest": true,
+     "n_nonstar_components": 0,
+     "component_types": {
+      "K_1_3_w_1": 1,
+      "K_1_3_w_16": 1,
+      "K_1_6_w_4": 1,
+      "K_20_1_w_1": 3,
+      "K_400_1_w_1": 1,
+      "K_80_1_w_1": 3
+     },
+     "hist_b_o": {
+      "1,3": 2,
+      "1,6": 1,
+      "20,1": 3,
+      "80,1": 3,
+      "400,1": 1
+     },
+     "hist_component_weights": {
+      "1": 8,
+      "4": 1,
+      "16": 1
+     },
+     "edge_weights": {
+      "1": 703,
+      "4": 6,
+      "16": 3
+     },
+     "sum_weights": 775
+    }
+   },
+   "label": "P_U25_full",
+   "descripcion": "P(C4^3) x P(C5^3) = P(U25^3)",
+   "tame_proj_coords": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "bockstein_proj_coords": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  }
+ ],
+ "resumen_frontera": {
+  "grupo_manso": "P(C4^3) = C4^2",
+  "subgrupos_puros_totales": 15,
+  "pasan_rect_y_wc": [
+   "1",
+   "C2^2",
+   "C4^2"
+  ],
+  "fallan_rect_o_wc": [
+   "C2_line<0,2>",
+   "C2_line<2,0>",
+   "C2_line<2,2>",
+   "C4_line<0,1>",
+   "C4_line<1,0>",
+   "C4_line<1,1>",
+   "C4_line<1,2>",
+   "C4_line<1,3>",
+   "C4_line<2,1>",
+   "C4xC2<0,1;2,0>",
+   "C4xC2<0,2;1,0>",
+   "C4xC2<0,2;1,1>"
+  ],
+  "n_pasan": 3,
+  "n_fallan": 12,
+  "subgrupos_caracteristicos_C4_2": [
+   "1",
+   "C2^2",
+   "C4^2"
+  ],
+  "n_GL2_Z4": 96,
+  "pasan_igual_a_caracteristicos": true,
+  "regla_observada": "En (5,2,3), sobre P(C4^3)=C4^2, rect+wc pasa exactamente en {1, 2G=C2^2, G=C4^2} (los subgrupos caracteristicos de C4^2) y falla en las 12 restantes: 3 lineas C2, 6 lineas C4 y 3 subgrupos C4xC2.",
+  "testigos_bockstein_independencia_rect_wc": [
+   {
+    "testigo": "B_puro=P(C5^3)",
+    "tame_proj_coords": [
+     [
+      0,
+      0
+     ]
+    ],
+    "bockstein_proj_coords": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "mismo_rect_wc_que_tame_puro_2607": true,
+    "mismo_rect_wc_que_tame_puro_775": true,
+    "beta_2607_testigo": 144,
+    "beta_2607_tame_puro": 0,
+    "beta_cambia_con_bockstein": true
+   },
+   {
+    "testigo": "C2_line_x_C5^2",
+    "tame_proj_coords": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "bockstein_proj_coords": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "mismo_rect_wc_que_tame_puro_2607": true,
+    "mismo_rect_wc_que_tame_puro_775": true,
+    "beta_2607_testigo": 160,
+    "beta_2607_tame_puro": 96,
+    "beta_cambia_con_bockstein": true
+   },
+   {
+    "testigo": "C2^2_x_C5^2",
+    "tame_proj_coords": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "bockstein_proj_coords": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "mismo_rect_wc_que_tame_puro_2607": true,
+    "mismo_rect_wc_que_tame_puro_775": true,
+    "beta_2607_testigo": 72,
+    "beta_2607_tame_puro": 48,
+    "beta_cambia_con_bockstein": true
+   },
+   {
+    "testigo": "C4_line_x_C5^2",
+    "tame_proj_coords": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "bockstein_proj_coords": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "mismo_rect_wc_que_tame_puro_2607": true,
+    "mismo_rect_wc_que_tame_puro_775": true,
+    "beta_2607_testigo": 168,
+    "beta_2607_tame_puro": 144,
+    "beta_cambia_con_bockstein": true
+   },
+   {
+    "testigo": "C4xC2_x_C5^2",
+    "tame_proj_coords": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "bockstein_proj_coords": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "mismo_rect_wc_que_tame_puro_2607": true,
+    "mismo_rect_wc_que_tame_puro_775": true,
+    "beta_2607_testigo": 56,
+    "beta_2607_tame_puro": 48,
+    "beta_cambia_con_bockstein": true
+   },
+   {
+    "testigo": "P_U25_full",
+    "tame_proj_coords": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ]
+    ],
+    "bockstein_proj_coords": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "mismo_rect_wc_que_tame_puro_2607": true,
+    "mismo_rect_wc_que_tame_puro_775": true,
+    "beta_2607_testigo": 0,
+    "beta_2607_tame_puro": 0,
+    "beta_cambia_con_bockstein": false
+   }
+  ],
+  "independencia_rect_wc_respecto_S5": true,
+  "falsador_independencia_encontrado": false,
+  "beta_no_es_independiente": true,
+  "beta_cambia_ejemplos": [
+   {
+    "testigo": "B_puro=P(C5^3)",
+    "beta_testigo": 144,
+    "beta_tame_puro": 0
+   },
+   {
+    "testigo": "C2_line_x_C5^2",
+    "beta_testigo": 160,
+    "beta_tame_puro": 96
+   },
+   {
+    "testigo": "C2^2_x_C5^2",
+    "beta_testigo": 72,
+    "beta_tame_puro": 48
+   },
+   {
+    "testigo": "C4_line_x_C5^2",
+    "beta_testigo": 168,
+    "beta_tame_puro": 144
+   },
+   {
+    "testigo": "C4xC2_x_C5^2",
+    "beta_testigo": 56,
+    "beta_tame_puro": 48
+   }
+  ],
+  "rect_y_wc_consistentes_2607_775": true,
+  "beta_saturado_775_siempre_cero": true,
+  "prediccion_H_FRONTERA_MANSA_P5": "rect+wc depende solo de la proyeccion mansa H_{p-1} <= P(C4^3)=C4^2; en los testigos con H5 no trivial no se hallo falsador.",
+  "refinamiento": "El conjunto que pasa no es solo {1,C4^2}: incluye tambien el subgrupo de 2-torsion completo C2^2=2G, que es caracteristico en C4^2."
+ }
+}

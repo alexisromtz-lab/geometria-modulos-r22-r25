@@ -1,0 +1,37 @@
+{
+  "title": "Geometría de módulos R22–R25: clases R16 en (5,2,3), censo de 120 subgrupos y criterio característico de la parte mansa",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Paquete reproducible de cuatro rondas sobre formas HNF, clases R16 y geometría de bloques.</p><p><strong>R22 (R5/Z27, 445 HNF, 64 clases exactas, 324 bloques):</strong> geometría rectangular <code>K_(b,o)</code> con peso constante para los grupos simétricos <code>S^3</code>; la frontera asimétrica rompe rectangularidad y peso.</p><p><strong>R23 (30 subgrupos de <code>P(U_9^3)=C_2^2×C_3^2</code>):</strong> normalidad <code>Perm(3)</code>, anatomía de bloques y censo 30/30; pasan 12/30 y coinciden con <code>H2 ∈ {1,C2^2}</code>, independiente de <code>H3</code>. Preregistra el held-out <code>(5,2,3)</code>.</p><p><strong>R24 corregida (d=5; (5,2,3) sobre Z/125):</strong> 2607 HNF, 775 saturadas; <strong>72 clases R16</strong> por firma (validación exacta en p=3: 64 clases selladas; en p=5 no se ejecutó backtracking exacto, límite declarado); <strong>2186 bloques</strong> mínimos; <strong>120 subgrupos: 24 pasan / 96 fallan</strong>; los 24 son exactamente <code>H4 ∈ {1, C2^2=2G, C4^2}</code> (característicos de <code>C4^2</code>) con <code>H5</code> arbitrario. En las 775 saturadas, <code>beta=0</code> para los 120 y el patrón <code>rect∧wc</code> coincide. La frontera 2-primaria de R23 queda sostenida y refinada.</p><p><strong>R25 corregida:</strong> unifica R23 y R24 corregida: <code>rect∧wc ⇔ H_{p'}</code> característico de la parte mansa <code>P(C_{p'}^3)</code>, independiente de la parte Bockstein. R5/Z27: 12/30 pasan; (5,2,3): 24/120 pasan.</p><p><strong>Errata:</strong> la R24 antigua (d=3, 17 clases/1156 bloques, censo 6/120) y la R25 antigua (<code>G⊆D</code>) quedan invalidadas y no deben citarse; era un error de dimensión. Ver <code>rondas/r24/RECONCILIACION_R24_R25.md</code>.</p><p>Mediciones exactas en los universos indicados; no teoremas generales para todo <code>(p,K,m)</code>. Licencia: código GPL-3.0-or-later; actas, notas, JSON y manifiestos CC BY 4.0.</p>",
+  "language": "spa",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "1.0.0",
+  "publication_date": "2026-12-22",
+  "creators": [
+    {
+      "name": "Román Martínez, José Alexis",
+      "affiliation": "Platino Labs",
+      "orcid": "0009-0001-9116-075X"
+    }
+  ],
+  "keywords": [
+    "exact arithmetic",
+    "Hermite normal form",
+    "finite abelian groups",
+    "subgroup census",
+    "block geometry",
+    "isomorphism classification",
+    "Z/125",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/alexisromtz-lab/geometria-modulos-r22-r25",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Paquete reproducible R22–R25 corregido (R24 d=5) con sellos SHA-256. Código GPL-3.0-or-later; actas, notas, JSON y manifiestos CC BY 4.0. Repositorio: https://github.com/alexisromtz-lab/geometria-modulos-r22-r25 (tag v1.0.0). La R24/R25 antiguas (d=3) quedan invalidadas."
+}

@@ -1,0 +1,84 @@
+ORIGEN ARCHIVO — RONDA 24 (frontera mansa p=5 y clases R16 en (5,2,3))
+
+Fecha: 2026-12-22
+Tipo: held-out (5,2,3) ejecutado + clases/firmas R16 + censo de subgrupos puros
+      + testigos Bockstein + recibo + pruebas
+
+Origen de trabajo:
+  [scratchpad local original]/
+
+Destino durable:
+  rondas/r24/
+
+Dependencias:
+  Ronda 23 (nota_h_ronda23_normalidad_perm3), Ronda 22, Ronda 16.
+  El generador C++ exacto `closure_sig_p5.cpp` implementa el mismo cierre de
+  submodulos de Howell (HNF entera, suma, interseccion por dual, pi-accion) y
+  acumula los descriptores de la firma R16. Se valido sobre las 445 formas de
+  p=3 reproduciendo exactamente las 64 clases R16 ya selladas (mismos tamanos
+  de clase, 0 separaciones/mezclas) en ~5.4 s con 8 hilos.
+
+Universo (5,2,3):
+  R = Z/125 (p=5, K=2), 2607 HNF validos, 505 orbitas de permutacion de
+  columnas, 72 clases R16, 2186 bloques R16, 775 formas saturadas
+  D_vis=(0,0,2), 703 bloques en el estrato saturado.
+
+Clases R16 de p=5:
+  Firmas `(n_modules, iso_sig_fixed)` calculadas por `closure_sig_p5.cpp`
+  sobre las 505 representantes de orbita; el archivo compacto
+  `clases_r16_2607.json` contiene las 72 clases y sus 2607 miembros.
+  La particion p=3 es la validacion exacta de la firma; en p=5 no se ejecuto
+  el backtracking de isomorfismo exacto sobre tablas de hasta 2787 modulos
+  (limite epistemico declarado en la nota).
+
+Bloques y grupo proyectivo:
+  U_25 = C4 (mansa, <7>) x C5 (Bockstein, <6>) = C20.
+  Delta(U_25) actua trivialmente sobre las 2607 formas (verificado).
+  P(U_25^3) = U_25^2, orden 400, nucleo proyectivo trivial.
+  Bloques = firma de clases sobre los 400 representantes proyectivos
+  (equivalente a las 20^3 = 8000 triplas por la diagonal trivial).
+  Tamanos de bloque: {1:2079, 3:6, 4:96, 6:1, 24:3, 48:1}.
+
+Censo de los 15 subgrupos puros de P(C4^3)=C4^2:
+  Pasan rect+wc exactamente {1, C2^2=2G, C4^2} (3/15), que coinciden con los
+  subgrupos caracteristicos de C4^2 (verificado con las 96 matrices de
+  GL_2(Z/4)); fallan 12/15: 3 lineas C2, 6 lineas C4 y 3 subgrupos C4xC2.
+  C2^2 pasa con beta=48 y star_forest=False (grafo rectangular no estrella).
+
+Testigos con H_5 no trivial (Bockstein C5^2):
+  P(C5^3) puro, C2_line x C5^2, C2^2 x C5^2, C4_line x C5^2, C4xC2 x C5^2
+  y P(U_25^3) completo. En los 6, rect+wc coincide con el subgrupo puro de su
+  proyeccion mansa en 2607 y en 775 saturadas. No hay falsador de
+  independencia de rect+wc respecto de H_5. Beta cambia con H_5 en 5 de los 6
+  testigos (p. ej. P(C5^3) puro: beta=144 vs 0 de la proyeccion mansa 1).
+  En saturadas, beta=0 y rect+wc coincide con 2607 en los 21 grupos medidos.
+  Equivariancia_R16 = 1/1 en los 21 grupos.
+
+Archivos:
+  sonda_h_ronda24.py                 probe autocontenido (int/Fraction)
+  test_ronda24.py                    8 tests
+  resultado_h_ronda24.json           salida exacta de la corrida fresca
+  clases_r16_2607.json               clases R16 de p=5 (72 clases, 2607 formas)
+  closure_sig_p5.cpp                 generador C++ exacto de firmas R16
+  p5_colperm_reps.txt                505 representantes de orbita
+  p5_reps_sig.txt                    firmas de las 505 representantes
+  p5_colperm_map.json                mapa representante -> miembros
+  preparar_reps_p5.py                reproducibilidad de orbitas
+  construir_clases_r16_2607.py       reproducibilidad de clases_r16_2607.json
+  NOTA_H_RONDA24.md                  nota en espanol
+  salida_h_ronda24.txt               log de la corrida fresca
+  salida_tests_ronda24.txt           log de tests
+  ORIGEN_RONDA24.txt                 este archivo
+  MANIFEST.sha256                    manifiesto SHA-256 (verificado con shasum -c)
+
+Reproduccion:
+  python3.12 -B sonda_h_ronda24.py
+  python3.12 -B -m unittest test_ronda24.py -v
+  shasum -a 256 -c MANIFEST.sha256
+  # regeneracion opcional del C++ de clases:
+  g++ -O3 -march=native -std=c++17 -pthread closure_sig_p5.cpp -o closure_sig_p5
+  ./closure_sig_p5 5 3 p5_colperm_reps.txt p5_reps_sig.txt 8
+
+Corrida fresca en destino: sonda 43.7 s, 8 tests OK en 3.0 s, RC 0.
+resultado_h_ronda24.json es byte-identico al de scratchpad.
+No se tocaron repositorios de producto; sin commits.

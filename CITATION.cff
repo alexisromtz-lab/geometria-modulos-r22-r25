@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "Si usas este paquete, cita la release v1.0.0 y el DOI de Zenodo cuando exista."
+title: "Geometría de módulos R22–R25: clases R16 en (5,2,3), censo de 120 subgrupos y criterio característico de la parte mansa"
+abstract: >-
+  Paquete reproducible de cuatro rondas sobre formas HNF, clases R16 y
+  geometría de bloques. R22 mide la geometría rectangular simétrica en R5/Z27
+  (445 HNF, 64 clases, 324 bloques) y su frontera asimétrica. R23 prueba
+  normalidad Perm(3), censa los 30 subgrupos de P(U_9^3)=C2^2×C3^2 (12/30
+  pasan, con H2 en {1,C2^2} independiente de H3) y preregistra el held-out
+  (5,2,3). R24 corregida (d=5) mide (5,2,3) sobre Z/125: 2607 HNF, 775
+  saturadas, 72 clases R16 por firma (validación exacta en p=3; en p=5 sin
+  backtracking exacto, límite declarado), 2186 bloques mínimos, censo
+  exhaustivo de 120 subgrupos con 24 que pasan rect∧wc (exactamente
+  H4 in {1, C2^2=2G, C4^2}, subgrupos característicos de C4^2, con H5
+  arbitrario) y 96 que fallan; en saturadas beta=0 y el patrón coincide.
+  R25 corregida unifica ambos censos: rect∧wc ⇔ H_{p'} característico de la
+  parte mansa P(C_{p'}^3), independiente de la parte Bockstein. Errata: la
+  R24 antigua (d=3) y la R25 antigua (G≤D) quedan invalidadas y no deben
+  citarse. Código GPL-3.0-or-later; actas, notas, JSON y manifiestos CC BY 4.0.
+authors:
+  - family-names: "Román Martínez"
+    given-names: "José Alexis"
+    affiliation: "Platino Labs"
+    orcid: "https://orcid.org/0009-0001-9116-075X"
+    email: "alexis_romtz@hotmail.com"
+type: software
+license: "GPL-3.0-or-later"
+repository-code: "https://github.com/alexisromtz-lab/geometria-modulos-r22-r25"
+keywords:
+  - exact arithmetic
+  - Hermite normal form
+  - finite abelian groups
+  - subgroup census
+  - block geometry
+  - isomorphism classification
+  - Z/125
+  - reproducibility
+version: 1.0.0
+date-released: "2026-12-22"

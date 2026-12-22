@@ -1,0 +1,32 @@
+ORIGEN ARCHIVO — RONDA 25 CORREGIDA (criterio caracteristico de la parte mansa)
+
+Fecha: 2026-12-22
+Tipo: corolario exacto sobre R24 corregida (d=5) y R23; pruebas y sellado.
+
+Dependencias (solo lectura; manifiestos verificados por el script):
+  R24 corregida: rondas/r24/
+  R23: rondas/r23/
+
+Destino local:
+  rondas/r25/
+
+Resultado literal:
+  R24 corregida (d=5): 120 subgrupos; pasan 24; fallan 96;
+  rect&wc <=> H4 in {1, C2^2=2G, C4^2=G}; H5 arbitrario.
+  R23 (R5/Z27): 30 subgrupos; pasan 12; fallan 18;
+  rect&wc <=> H2 in {1, C2^2=G}; H3 arbitrario.
+  Errata: la R25 anterior (G<=D) queda invalidada: usaba R24 antigua d=3.
+
+Contenido:
+  verificar_corolario_mana.py - verifica R24 corregida/R23 y el criterio.
+  reproducir_censo120.py      - recomputa los 120 grupos y compara JSON.
+  resultado_h_ronda25.json    - resultados R24/R23/unificado.
+  salida_h_ronda25.txt        - log literal (ALL_CHECKS_PASSED).
+  salida_censo120_r25.txt     - log literal de recomputacion (CENSO120_OK).
+  NOTA_H_RONDA25.md           - nota corregida, errata y limites.
+  test_ronda25.py             - 3 tests unittest (RC 0).
+  SHA256SUMS_h_ronda25.txt    - sellos nucleares.
+  MANIFEST.sha256             - hashes de todos los ficheros.
+
+Estado:
+  Sin cambios en R24 corregida ni R23; sin commit ni push.

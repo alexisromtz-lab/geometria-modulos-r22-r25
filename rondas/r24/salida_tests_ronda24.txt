@@ -1,0 +1,13 @@
+test_betas_puros_distintos (test_ronda24.TestRonda24.test_betas_puros_distintos) ... ok
+test_bloques_2186_y_703 (test_ronda24.TestRonda24.test_bloques_2186_y_703) ... ok
+test_caracteristicos_C4_2 (test_ronda24.TestRonda24.test_caracteristicos_C4_2) ... ok
+test_equivariancia_y_saturado (test_ronda24.TestRonda24.test_equivariancia_y_saturado) ... ok
+test_formas_y_clases_2607_72 (test_ronda24.TestRonda24.test_formas_y_clases_2607_72) ... ok
+test_quince_subgrupos_puros (test_ronda24.TestRonda24.test_quince_subgrupos_puros) ... ok
+test_saturado_775 (test_ronda24.TestRonda24.test_saturado_775) ... ok
+test_testigos_bockstein_independencia (test_ronda24.TestRonda24.test_testigos_bockstein_independencia) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.039s
+
+OK

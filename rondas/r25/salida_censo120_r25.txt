@@ -1,0 +1,3 @@
+// censo 120 recomputado: 120 grupos; pasan=24; fallan=96
+// etiquetas H4 que pasan: [('1', 8), ('C2^2', 8), ('C4^2', 8)]
+// CENSO120_OK
