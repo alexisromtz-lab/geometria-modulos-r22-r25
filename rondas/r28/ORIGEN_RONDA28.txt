@@ -1,0 +1,50 @@
+ORIGEN ARCHIVO — RONDA 28 (H_MECANISMO S3/Weyl(A2) y cierre quirurgico p=13)
+
+Fecha: 2026-12-28
+Tipo: cierre empirico quirurgico sobre (p,K,m)=(13,2,3), Z/169, anillo Z/2197 (e=3);
+      integra la nota de mecanismo R27/R28 (p=5,7) y el cierre p=13.
+
+Dependencias (solo lectura):
+  rondas/r24 (R24 corregida d=5: sonda_h_ronda24.py para scaled_hnf)
+  rondas/r25b (orbitas S3 en P1(Fp))
+  investigacion-geometria-modulos-r27-r28/ (nota de mecanismo previa)
+
+Resultado literal:
+  95895 formas HNF; 16311 orbitas de permutacion de columnas; 68 clases R16 exactas
+  + etiqueta sintetica pesada (69); 88898 bloques {1:88311,3:6,6:1,12:576,72:3,432:1};
+  3 bloques especiales de 72 (34845,66195,82338) S3-estables sin formas pesadas;
+  1 bloque regular de 432 (45926); 30927 formas saturadas D_vis=(0,0,2).
+  Los 9 subgrupos S3-invariantes (6 GL2-caracteristicos + 3 candidatos extra
+  {1,C2^2,C4^2} x L_*, L_*=<(4,8)>) pasan rect&wc en universo y saturado;
+  control negativo N=<(1,0)> falla solo weight_const en exactamente los 3 bloques
+  especiales (universo) / 1 en saturado (66195). L2 y L3 True en las 10 sondas;
+  beta_sat=0. Prediccion H_MECANISMO: 9/90 (los 9 que pasan verificados; 81 restantes
+  no enumerados).
+
+Contenido:
+  sonda_p13.py                  - evaluador exacto de los 10 subgrupos (numpy)
+  test_ronda28.py               - 5 tests unittest stdlib (RC 0)
+  genforms_p13.cpp              - generador C++ de las 95895 formas HNF
+  prep_p13_orbits.py            - orbitas de permutacion de columnas
+  split_heavy.py                - separa 11265 no pesados / 5046 pesados
+  closure_sig_fast13_stream.cpp - generador R16 (e=3), salida en streaming
+  build_cid_acts.py             - etiquetas de clase y generadores act1/act2 (g=2)
+  p13_build_blocks.cpp          - particion block_of (hash 64-bit + verificacion exacta)
+  check_blocks.py               - equivariancia R16, S3-estabilidad y camaras
+  p13_forms_indexed.txt         - 95895 formas (id + 9 entradas)
+  p13_colperm_map.json          - reps -> miembros de orbita
+  p13_nonsig_reps.txt           - 11265 reps no pesados
+  p13_nonsig_sig_all.txt        - firmas R16 exactas (no pesados)
+  p13_heavy_reps.json           - 5046 reps pesados (etiqueta sintetica)
+  p13_cid.bin                   - 95895 etiquetas de clase (uint8, 0..68)
+  p13_act1.bin, p13_act2.bin    - acciones de act1=(1,2,1), act2=(1,1,2) (int32)
+  p13_block_of.bin              - block_of (int32) de las 95895 formas
+  resultado_sonda_p13.json      - resultado completo de la sonda
+  salida_sonda_p13.txt          - log literal
+  resultado_mecanismo_r27.json  - sintesis de mecanismo p=5,7 y p=13
+  NOTA_H_RONDA28.md             - nota de ronda
+  ORIGEN_RONDA28.txt            - este archivo
+  MANIFEST.sha256               - hashes de todos los ficheros
+
+Estado:
+  v1.1.0 en preparacion local; sin deposito Zenodo ni push.

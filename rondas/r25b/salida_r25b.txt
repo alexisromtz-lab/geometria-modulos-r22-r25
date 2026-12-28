@@ -1,0 +1,18 @@
+// R25b: desglose por clase R16 del peso w(H4) en (5,2,3)
+// censo120 coincide: True
+// beta_mansa(H4)={'1': 0, 'C2^2': 48, 'C4^2': 0}  beta_unip(H5)={'trivial': 0, 'especial': 96, 'generica': 144, 'C5^2': 144}
+// w(H4)={'1': '1', 'C2^2': '1/6', 'C4^2': '0'} ; residuo rango-1 = 0 en 24/24; delta ingenua != 0 en 14/24
+// 1    x trivial  beta=0    sum_beta_c=0    gluing=0   per_class={}
+// 1    x especial beta=96   sum_beta_c=90   gluing=6   per_class={'P5F016': 18, 'P5F023': 72}
+// 1    x generica beta=144  sum_beta_c=135  gluing=9   per_class={'P5F016': 27, 'P5F023': 108}
+// 1    x C5^2     beta=144  sum_beta_c=135  gluing=9   per_class={'P5F016': 27, 'P5F023': 108}
+// C2^2 x trivial  beta=48   sum_beta_c=24   gluing=24  per_class={'P5F018': 3, 'P5F023': 15, 'P5F031': 3, 'P5F057': 3}
+// C2^2 x especial beta=64   sum_beta_c=46   gluing=18  per_class={'P5F016': 6, 'P5F018': 3, 'P5F023': 31, 'P5F031': 3, 'P5F057': 3}
+// C2^2 x generica beta=72   sum_beta_c=57   gluing=15  per_class={'P5F016': 9, 'P5F018': 3, 'P5F023': 39, 'P5F031': 3, 'P5F057': 3}
+// C2^2 x C5^2     beta=72   sum_beta_c=57   gluing=15  per_class={'P5F016': 9, 'P5F018': 3, 'P5F023': 39, 'P5F031': 3, 'P5F057': 3}
+// pesos canonicos por clase (C2^2): {'P5F016': '1/3', 'P5F023': '2/9'}
+// peso pegado (C2^2): -1
+// incrementos C2^2 (especial): P5F023=16 P5F016=6 gluing=-6 total=16
+// incrementos C2^2 (generica): P5F023=24 P5F016=9 gluing=-9 total=24
+// shapess P5F023 H4=1|generica: {'K_b_o_beta_w': {'K_5_4_beta12_w1': 9}}
+// shapes P5F023 C2^2|generica: {'K_b_o_beta_w': {'K_5_2_beta4_w2': 3, 'K_10_2_beta9_w2': 3}}

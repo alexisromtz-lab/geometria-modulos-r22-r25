@@ -1,0 +1,32 @@
+ORIGEN ARCHIVO — RONDA 25b (desglose por clase R16 del peso w(H4) en (5,2,3)
+y estructura de orbitas anarmonicas S3 en P1(F_p))
+
+Fecha: 2026-12-22; integrada a v1.1.0 el 2026-12-28.
+Tipo: desglose exacto por clase R16 (solo lectura de R24 corregida d=5) y
+      addendum proyectivo sobre orbitas de S3 = Weyl(A2) en P1(F_p).
+
+Dependencias (solo lectura): rondas/r24 (R24 corregida d=5).
+
+Resultado literal:
+  beta_mansa(H4) = {1:0, C2^2:48, C4^2:0}; beta_unip(H5) = {trivial:0,
+  especial:96, generica:144, C5^2:144}; ajuste rango-1 exacto en 24/24 con
+  w(1)=1, w(C2^2)=1/6, w(C4^2)=0; aditividad ingenua falla en 14/24.
+  Desglose canonico por clase: P5F023 2/9, P5F016 1/3, pegado -1; ejemplos
+  de soporte {P5F016,P5F023}, con P5F016 y pegado cancelandose (1/16 - 1/16).
+  orbitas_s3_p1.py: P^1(F_p) bajo S3 -> especial {0,1,inf} (3), armonica
+  {-1,2,1/2} (3), equianharmonica tam 2 si p=1 mod 3 (p=7,13), generica.
+  Adendum: las dos lineas de P^1(F5) no son especial/generica sino
+  especial/armonica; en p=7 aparece la orbitas equianharmonica {3,5}.
+
+Contenido:
+  NOTA_R25B.md          - nota completa (desglose + addendum proyectivo)
+  sonda_r25b.py         - sonda exacta de desglose por clase
+  orbitas_s3_p1.py      - orbitas anharmonicas S3 sobre P^1(F_p)
+  resultado_r25b.json   - resultado completo
+  salida_r25b.txt       - log literal
+  test_r25b.py          - 5 tests unittest (RC 0)
+  ORIGEN_RONDA25B.txt   - este archivo
+  MANIFEST.sha256       - hashes de todos los ficheros
+
+Estado:
+  v1.1.0 en preparacion local; sin deposito Zenodo ni push.

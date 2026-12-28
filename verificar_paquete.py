@@ -1,6 +1,6 @@
 #!/usr/bin/env python3.12
 # -*- coding: utf-8 -*-
-"""Verifica sellos, tests y corolario del paquete público R22-R25 corregido."""
+"""Verifica sellos, tests y corolario del paquete público R22-R28 (v1.1.0)."""
 from __future__ import annotations
 
 import os
@@ -9,12 +9,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-ROUNDS = ["r22", "r23", "r24", "r25"]
+ROUNDS = ["r22", "r23", "r24", "r25", "r25b", "r26", "r27", "r28"]
 TEST_FILES = {
     "r22": "test_ronda22.py",
     "r23": "test_ronda23.py",
     "r24": "test_ronda24.py",
     "r25": "test_ronda25.py",
+    "r25b": "test_r25b.py",
+    "r26": "test_r26_corregida.py",
+    "r27": "test_r27_probe.py",
+    "r28": "test_ronda28.py",
 }
 
 
@@ -42,7 +46,7 @@ def main():
     if not (ROOT / "MANIFEST.sha256").exists():
         raise SystemExit("FALLO: falta MANIFEST.sha256 raíz")
     run(["shasum", "-a", "256", "-c", "MANIFEST.sha256"], ROOT)
-    # 3) tests unittest de las cuatro rondas
+    # 3) tests unittest de las ocho rondas
     for r in ROUNDS:
         d = ROOT / "rondas" / r
         run(["python3.12", "-B", "-m", "unittest", TEST_FILES[r], "-v"],

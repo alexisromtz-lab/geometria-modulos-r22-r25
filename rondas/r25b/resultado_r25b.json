@@ -1,0 +1,857 @@
+{
+ "meta": {
+  "ronda": "25b",
+  "fecha": "2026-12-22",
+  "tema": "desglose por clase R16 del peso w(H4) en (5,2,3)",
+  "base": "R24 corregida (d=5, 72 clases, 2186 bloques)",
+  "universo": {
+   "p": 5,
+   "K": 2,
+   "m": 3,
+   "q": 25,
+   "n_forms": 2607,
+   "n_clases_r16": 72,
+   "n_bloques_R16": 2186
+  }
+ },
+ "verificacion_censo120": true,
+ "ajuste_24": {
+  "beta_mansa_por_H4": {
+   "1": 0,
+   "C2^2": 48,
+   "C4^2": 0
+  },
+  "beta_unip_por_H5": {
+   "trivial": 0,
+   "especial": 96,
+   "generica": 144,
+   "C5^2": 144
+  },
+  "w_por_H4": {
+   "1": "1",
+   "C2^2": "1/6",
+   "C4^2": "0"
+  },
+  "residuo_rango1_cero_en_24": true,
+  "delta_aditividad_ingenua_no_cero": 14,
+  "delta_aditividad_ingenua_total": 24,
+  "delta_naive_ejemplos": [
+   [
+    "C2^2",
+    5,
+    64,
+    144
+   ],
+   [
+    "C2^2",
+    5,
+    64,
+    144
+   ],
+   [
+    "C2^2",
+    5,
+    64,
+    144
+   ],
+   [
+    "C2^2",
+    5,
+    72,
+    192
+   ],
+   [
+    "C2^2",
+    5,
+    72,
+    192
+   ],
+   [
+    "C2^2",
+    5,
+    72,
+    192
+   ]
+  ]
+ },
+ "desglose_canonico": {
+  "identidad": "beta = sum_c beta_c + gluing; gluing = (sum_c O_c - O) + (C - sum_c C_c)",
+  "celdas": {
+   "1": {
+    "trivial": {
+     "orden": 1,
+     "beta": 0,
+     "passed": true,
+     "per_class": {},
+     "sum_beta_c": 0,
+     "gluing": 0,
+     "shared_orbit_excess": 0,
+     "component_merge": 0,
+     "edge_weights": {
+      "1": 2607
+     }
+    },
+    "especial": {
+     "orden": 5,
+     "beta": 96,
+     "passed": true,
+     "per_class": {
+      "P5F023": {
+       "beta_c": 72,
+       "bloques": 45,
+       "orbits": 84,
+       "componentes": 21,
+       "aristas": 180
+      },
+      "P5F016": {
+       "beta_c": 18,
+       "bloques": 12,
+       "orbits": 24,
+       "componentes": 6,
+       "aristas": 48
+      }
+     },
+     "sum_beta_c": 90,
+     "gluing": 6,
+     "shared_orbit_excess": 91,
+     "component_merge": -85,
+     "edge_weights": {
+      "1": 2607
+     }
+    },
+    "generica": {
+     "orden": 5,
+     "beta": 144,
+     "passed": true,
+     "per_class": {
+      "P5F023": {
+       "beta_c": 108,
+       "bloques": 45,
+       "orbits": 36,
+       "componentes": 9,
+       "aristas": 180
+      },
+      "P5F016": {
+       "beta_c": 27,
+       "bloques": 12,
+       "orbits": 12,
+       "componentes": 3,
+       "aristas": 48
+      }
+     },
+     "sum_beta_c": 135,
+     "gluing": 9,
+     "shared_orbit_excess": 119,
+     "component_merge": -110,
+     "edge_weights": {
+      "1": 2607
+     }
+    },
+    "C5^2": {
+     "orden": 25,
+     "beta": 144,
+     "passed": true,
+     "per_class": {
+      "P5F023": {
+       "beta_c": 108,
+       "bloques": 45,
+       "orbits": 36,
+       "componentes": 9,
+       "aristas": 180
+      },
+      "P5F016": {
+       "beta_c": 27,
+       "bloques": 12,
+       "orbits": 12,
+       "componentes": 3,
+       "aristas": 48
+      }
+     },
+     "sum_beta_c": 135,
+     "gluing": 9,
+     "shared_orbit_excess": 74,
+     "component_merge": -65,
+     "edge_weights": {
+      "1": 2607
+     }
+    }
+   },
+   "C2^2": {
+    "trivial": {
+     "orden": 4,
+     "beta": 48,
+     "passed": true,
+     "per_class": {
+      "P5F057": {
+       "beta_c": 3,
+       "bloques": 9,
+       "orbits": 12,
+       "componentes": 6,
+       "aristas": 18
+      },
+      "P5F031": {
+       "beta_c": 3,
+       "bloques": 9,
+       "orbits": 12,
+       "componentes": 6,
+       "aristas": 18
+      },
+      "P5F023": {
+       "beta_c": 15,
+       "bloques": 45,
+       "orbits": 60,
+       "componentes": 30,
+       "aristas": 90
+      },
+      "P5F018": {
+       "beta_c": 3,
+       "bloques": 9,
+       "orbits": 12,
+       "componentes": 6,
+       "aristas": 18
+      }
+     },
+     "sum_beta_c": 24,
+     "gluing": 24,
+     "shared_orbit_excess": 598,
+     "component_merge": -574,
+     "edge_weights": {
+      "1": 2103,
+      "2": 228,
+      "4": 12
+     }
+    },
+    "especial": {
+     "orden": 20,
+     "beta": 64,
+     "passed": true,
+     "per_class": {
+      "P5F057": {
+       "beta_c": 3,
+       "bloques": 9,
+       "orbits": 12,
+       "componentes": 6,
+       "aristas": 18
+      },
+      "P5F031": {
+       "beta_c": 3,
+       "bloques": 9,
+       "orbits": 12,
+       "componentes": 6,
+       "aristas": 18
+      },
+      "P5F023": {
+       "beta_c": 31,
+       "bloques": 45,
+       "orbits": 28,
+       "componentes": 14,
+       "aristas": 90
+      },
+      "P5F016": {
+       "beta_c": 6,
+       "bloques": 12,
+       "orbits": 12,
+       "componentes": 6,
+       "aristas": 24
+      },
+      "P5F018": {
+       "beta_c": 3,
+       "bloques": 9,
+       "orbits": 12,
+       "componentes": 6,
+       "aristas": 18
+      }
+     },
+     "sum_beta_c": 46,
+     "gluing": 18,
+     "shared_orbit_excess": 292,
+     "component_merge": -274,
+     "edge_weights": {
+      "1": 2103,
+      "2": 228,
+      "4": 12
+     }
+    },
+    "generica": {
+     "orden": 20,
+     "beta": 72,
+     "passed": true,
+     "per_class": {
+      "P5F057": {
+       "beta_c": 3,
+       "bloques": 9,
+       "orbits": 12,
+       "componentes": 6,
+       "aristas": 18
+      },
+      "P5F031": {
+       "beta_c": 3,
+       "bloques": 9,
+       "orbits": 12,
+       "componentes": 6,
+       "aristas": 18
+      },
+      "P5F023": {
+       "beta_c": 39,
+       "bloques": 45,
+       "orbits": 12,
+       "componentes": 6,
+       "aristas": 90
+      },
+      "P5F016": {
+       "beta_c": 9,
+       "bloques": 12,
+       "orbits": 6,
+       "componentes": 3,
+       "aristas": 24
+      },
+      "P5F018": {
+       "beta_c": 3,
+       "bloques": 9,
+       "orbits": 12,
+       "componentes": 6,
+       "aristas": 18
+      }
+     },
+     "sum_beta_c": 57,
+     "gluing": 15,
+     "shared_orbit_excess": 255,
+     "component_merge": -240,
+     "edge_weights": {
+      "1": 2103,
+      "2": 228,
+      "4": 12
+     }
+    },
+    "C5^2": {
+     "orden": 100,
+     "beta": 72,
+     "passed": true,
+     "per_class": {
+      "P5F057": {
+       "beta_c": 3,
+       "bloques": 9,
+       "orbits": 12,
+       "componentes": 6,
+       "aristas": 18
+      },
+      "P5F031": {
+       "beta_c": 3,
+       "bloques": 9,
+       "orbits": 12,
+       "componentes": 6,
+       "aristas": 18
+      },
+      "P5F023": {
+       "beta_c": 39,
+       "bloques": 45,
+       "orbits": 12,
+       "componentes": 6,
+       "aristas": 90
+      },
+      "P5F016": {
+       "beta_c": 9,
+       "bloques": 12,
+       "orbits": 6,
+       "componentes": 3,
+       "aristas": 24
+      },
+      "P5F018": {
+       "beta_c": 3,
+       "bloques": 9,
+       "orbits": 12,
+       "componentes": 6,
+       "aristas": 18
+      }
+     },
+     "sum_beta_c": 57,
+     "gluing": 15,
+     "shared_orbit_excess": 178,
+     "component_merge": -163,
+     "edge_weights": {
+      "1": 2103,
+      "2": 228,
+      "4": 12
+     }
+    }
+   },
+   "C4^2": {
+    "trivial": {
+     "orden": 16,
+     "beta": 0,
+     "passed": true,
+     "per_class": {},
+     "sum_beta_c": 0,
+     "gluing": 0,
+     "shared_orbit_excess": 341,
+     "component_merge": -341,
+     "edge_weights": {
+      "1": 2103,
+      "4": 114,
+      "16": 3
+     }
+    },
+    "especial": {
+     "orden": 80,
+     "beta": 0,
+     "passed": true,
+     "per_class": {},
+     "sum_beta_c": 0,
+     "gluing": 0,
+     "shared_orbit_excess": 167,
+     "component_merge": -167,
+     "edge_weights": {
+      "1": 2103,
+      "4": 114,
+      "16": 3
+     }
+    },
+    "generica": {
+     "orden": 80,
+     "beta": 0,
+     "passed": true,
+     "per_class": {},
+     "sum_beta_c": 0,
+     "gluing": 0,
+     "shared_orbit_excess": 142,
+     "component_merge": -142,
+     "edge_weights": {
+      "1": 2103,
+      "4": 114,
+      "16": 3
+     }
+    },
+    "C5^2": {
+     "orden": 400,
+     "beta": 0,
+     "passed": true,
+     "per_class": {},
+     "sum_beta_c": 0,
+     "gluing": 0,
+     "shared_orbit_excess": 108,
+     "component_merge": -108,
+     "edge_weights": {
+      "1": 2103,
+      "4": 114,
+      "16": 3
+     }
+    }
+   }
+  },
+  "shapes_clases_activas": {
+   "1|especial": {
+    "P5F023": {
+     "K_b_o_beta_w": {
+      "K_1_4_beta0_w1": 15,
+      "K_5_4_beta12_w1": 6
+     }
+    },
+    "P5F016": {
+     "K_b_o_beta_w": {
+      "K_1_4_beta0_w1": 4,
+      "K_4_4_beta9_w1": 2
+     }
+    }
+   },
+   "1|generica": {
+    "P5F023": {
+     "K_b_o_beta_w": {
+      "K_5_4_beta12_w1": 9
+     }
+    },
+    "P5F016": {
+     "K_b_o_beta_w": {
+      "K_4_4_beta9_w1": 3
+     }
+    }
+   },
+   "1|C5^2": {
+    "P5F023": {
+     "K_b_o_beta_w": {
+      "K_5_4_beta12_w1": 9
+     }
+    },
+    "P5F016": {
+     "K_b_o_beta_w": {
+      "K_4_4_beta9_w1": 3
+     }
+    }
+   },
+   "C2^2|trivial": {
+    "P5F057": {
+     "K_b_o_beta_w": {
+      "K_1_2_beta0_w2": 3,
+      "K_2_2_beta1_w2": 3
+     }
+    },
+    "P5F031": {
+     "K_b_o_beta_w": {
+      "K_1_2_beta0_w2": 3,
+      "K_2_2_beta1_w2": 3
+     }
+    },
+    "P5F023": {
+     "K_b_o_beta_w": {
+      "K_1_2_beta0_w2": 15,
+      "K_2_2_beta1_w2": 15
+     }
+    },
+    "P5F018": {
+     "K_b_o_beta_w": {
+      "K_1_2_beta0_w2": 3,
+      "K_2_2_beta1_w2": 3
+     }
+    }
+   },
+   "C2^2|especial": {
+    "P5F057": {
+     "K_b_o_beta_w": {
+      "K_1_2_beta0_w2": 3,
+      "K_2_2_beta1_w2": 3
+     }
+    },
+    "P5F031": {
+     "K_b_o_beta_w": {
+      "K_1_2_beta0_w2": 3,
+      "K_2_2_beta1_w2": 3
+     }
+    },
+    "P5F023": {
+     "K_b_o_beta_w": {
+      "K_1_2_beta0_w2": 5,
+      "K_2_2_beta1_w2": 5,
+      "K_5_2_beta4_w2": 2,
+      "K_10_2_beta9_w2": 2
+     }
+    },
+    "P5F016": {
+     "K_b_o_beta_w": {
+      "K_1_2_beta0_w2": 4,
+      "K_4_2_beta3_w2": 2
+     }
+    },
+    "P5F018": {
+     "K_b_o_beta_w": {
+      "K_1_2_beta0_w2": 3,
+      "K_2_2_beta1_w2": 3
+     }
+    }
+   },
+   "C2^2|generica": {
+    "P5F057": {
+     "K_b_o_beta_w": {
+      "K_1_2_beta0_w2": 3,
+      "K_2_2_beta1_w2": 3
+     }
+    },
+    "P5F031": {
+     "K_b_o_beta_w": {
+      "K_1_2_beta0_w2": 3,
+      "K_2_2_beta1_w2": 3
+     }
+    },
+    "P5F023": {
+     "K_b_o_beta_w": {
+      "K_5_2_beta4_w2": 3,
+      "K_10_2_beta9_w2": 3
+     }
+    },
+    "P5F016": {
+     "K_b_o_beta_w": {
+      "K_4_2_beta3_w2": 3
+     }
+    },
+    "P5F018": {
+     "K_b_o_beta_w": {
+      "K_1_2_beta0_w2": 3,
+      "K_2_2_beta1_w2": 3
+     }
+    }
+   },
+   "C2^2|C5^2": {
+    "P5F057": {
+     "K_b_o_beta_w": {
+      "K_1_2_beta0_w2": 3,
+      "K_2_2_beta1_w2": 3
+     }
+    },
+    "P5F031": {
+     "K_b_o_beta_w": {
+      "K_1_2_beta0_w2": 3,
+      "K_2_2_beta1_w2": 3
+     }
+    },
+    "P5F023": {
+     "K_b_o_beta_w": {
+      "K_5_2_beta4_w2": 3,
+      "K_10_2_beta9_w2": 3
+     }
+    },
+    "P5F016": {
+     "K_b_o_beta_w": {
+      "K_4_2_beta3_w2": 3
+     }
+    },
+    "P5F018": {
+     "K_b_o_beta_w": {
+      "K_1_2_beta0_w2": 3,
+      "K_2_2_beta1_w2": 3
+     }
+    }
+   }
+  },
+  "pesos_por_clase_C2^2": {
+   "C2^2|especial": {
+    "P5F016": "1/3",
+    "P5F023": "2/9"
+   },
+   "C2^2|generica": {
+    "P5F016": "1/3",
+    "P5F023": "2/9"
+   },
+   "C2^2|C5^2": {
+    "P5F016": "1/3",
+    "P5F023": "2/9"
+   }
+  },
+  "peso_pegado_C2^2": {
+   "especial": "-1",
+   "generica": "-1",
+   "C5^2": "-1"
+  },
+  "incrementos": {
+   "especial": {
+    "P5F023": {
+     "beta_c_H4_1": 72,
+     "beta_c_C2_triv": 15,
+     "beta_c_C2": 31,
+     "incremento": 16
+    },
+    "P5F016": {
+     "beta_c_H4_1": 18,
+     "beta_c_C2_triv": 0,
+     "beta_c_C2": 6,
+     "incremento": 6
+    },
+    "P5F018": {
+     "beta_c_H4_1": 0,
+     "beta_c_C2_triv": 3,
+     "beta_c_C2": 3,
+     "incremento": 0
+    },
+    "P5F031": {
+     "beta_c_H4_1": 0,
+     "beta_c_C2_triv": 3,
+     "beta_c_C2": 3,
+     "incremento": 0
+    },
+    "P5F057": {
+     "beta_c_H4_1": 0,
+     "beta_c_C2_triv": 3,
+     "beta_c_C2": 3,
+     "incremento": 0
+    },
+    "gluing": {
+     "beta_gluing_H4_1": 6,
+     "beta_gluing_C2_triv": 24,
+     "beta_gluing_C2": 18,
+     "incremento": -6
+    },
+    "total_global": {
+     "beta_H4_1": 96,
+     "beta_C2_triv": 48,
+     "beta_C2": 64,
+     "incremento": 16
+    }
+   },
+   "generica": {
+    "P5F023": {
+     "beta_c_H4_1": 108,
+     "beta_c_C2_triv": 15,
+     "beta_c_C2": 39,
+     "incremento": 24
+    },
+    "P5F016": {
+     "beta_c_H4_1": 27,
+     "beta_c_C2_triv": 0,
+     "beta_c_C2": 9,
+     "incremento": 9
+    },
+    "P5F018": {
+     "beta_c_H4_1": 0,
+     "beta_c_C2_triv": 3,
+     "beta_c_C2": 3,
+     "incremento": 0
+    },
+    "P5F031": {
+     "beta_c_H4_1": 0,
+     "beta_c_C2_triv": 3,
+     "beta_c_C2": 3,
+     "incremento": 0
+    },
+    "P5F057": {
+     "beta_c_H4_1": 0,
+     "beta_c_C2_triv": 3,
+     "beta_c_C2": 3,
+     "incremento": 0
+    },
+    "gluing": {
+     "beta_gluing_H4_1": 9,
+     "beta_gluing_C2_triv": 24,
+     "beta_gluing_C2": 15,
+     "incremento": -9
+    },
+    "total_global": {
+     "beta_H4_1": 144,
+     "beta_C2_triv": 48,
+     "beta_C2": 72,
+     "incremento": 24
+    }
+   }
+  },
+  "atribucion_gauge_chords": {
+   "1|trivial": {
+    "blk": {},
+    "orb": {},
+    "rev": {}
+   },
+   "1|especial": {
+    "blk": {
+     "P5F016": 24,
+     "P5F023": 72
+    },
+    "orb": {
+     "P5F016": 24,
+     "P5F023": 72
+    },
+    "rev": {
+     "P5F014": 6,
+     "P5F016": 18,
+     "P5F023": 72
+    }
+   },
+   "1|generica": {
+    "blk": {
+     "P5F016": 36,
+     "P5F023": 108
+    },
+    "orb": {
+     "P5F016": 36,
+     "P5F023": 108
+    },
+    "rev": {
+     "P5F014": 9,
+     "P5F016": 27,
+     "P5F023": 108
+    }
+   },
+   "C2^2|trivial": {
+    "blk": {
+     "P5F016": 6,
+     "P5F018": 6,
+     "P5F023": 24,
+     "P5F029": 1,
+     "P5F031": 6,
+     "P5F057": 5
+    },
+    "orb": {
+     "P5F016": 6,
+     "P5F018": 6,
+     "P5F023": 24,
+     "P5F029": 1,
+     "P5F031": 6,
+     "P5F057": 5
+    },
+    "rev": {
+     "P5F014": 6,
+     "P5F016": 6,
+     "P5F018": 3,
+     "P5F023": 21,
+     "P5F028": 3,
+     "P5F029": 2,
+     "P5F031": 3,
+     "P5F057": 4
+    }
+   },
+   "C2^2|especial": {
+    "blk": {
+     "P5F016": 10,
+     "P5F018": 6,
+     "P5F023": 36,
+     "P5F029": 1,
+     "P5F031": 6,
+     "P5F057": 5
+    },
+    "orb": {
+     "P5F016": 10,
+     "P5F018": 6,
+     "P5F023": 36,
+     "P5F029": 1,
+     "P5F031": 6,
+     "P5F057": 5
+    },
+    "rev": {
+     "P5F014": 6,
+     "P5F016": 10,
+     "P5F018": 3,
+     "P5F023": 33,
+     "P5F028": 3,
+     "P5F029": 2,
+     "P5F031": 3,
+     "P5F057": 4
+    }
+   },
+   "C2^2|generica": {
+    "blk": {
+     "P5F016": 12,
+     "P5F018": 6,
+     "P5F023": 42,
+     "P5F029": 1,
+     "P5F031": 6,
+     "P5F057": 5
+    },
+    "orb": {
+     "P5F016": 12,
+     "P5F018": 6,
+     "P5F023": 42,
+     "P5F029": 1,
+     "P5F031": 6,
+     "P5F057": 5
+    },
+    "rev": {
+     "P5F014": 6,
+     "P5F016": 12,
+     "P5F018": 3,
+     "P5F023": 39,
+     "P5F028": 3,
+     "P5F029": 2,
+     "P5F031": 3,
+     "P5F057": 4
+    }
+   }
+  }
+ },
+ "conclusion": {
+  "hipotesis_apaga_5_6_clases": false,
+  "hipotesis_divide_por_6_por_clase": false,
+  "mismo_soporte_H4_1_y_C2^2": [
+   "P5F016",
+   "P5F023"
+  ],
+  "clases_nuevas_mansas_C2^2": [
+   "P5F018",
+   "P5F031",
+   "P5F057"
+  ],
+  "pesos_canonicos_por_clase_C2": {
+   "P5F023": "2/9",
+   "P5F016": "1/3",
+   "P5F018": "0",
+   "P5F031": "0",
+   "P5F057": "0",
+   "gluing": "-1"
+  },
+  "descomposicion_del_1_6": "1/6 = (2/9)*(3/4); P5F016 (+1/16) y pegado (-1/16) se cancelan",
+  "lectura": "El 1/6 no es una tasa uniforme por clase: es una mezcla ponderada de pesos por clase (2/9 en P5F023 que aporta 3/4 de beta_unip, 1/3 en P5F016 que aporta 3/16, -1 en el pegado que aporta 1/16). Los dos ultimos se cancelan. C2^2 no apaga 5/6 de las clases ni divide cada aporte por 6: conserva las mismas dos clases sensibles a H5 y anade tres clases mansas (P5F018, P5F031, P5F057) con aporte constante 3."
+ }
+}

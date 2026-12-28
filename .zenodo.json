@@ -1,13 +1,13 @@
 {
-  "title": "Geometría de módulos R22–R25: clases R16 en (5,2,3), censo de 120 subgrupos y criterio característico de la parte mansa",
+  "title": "Geometría de módulos R22–R28: Weyl(A₂)-invariantes, borde p=2 corregido y cierre de p=13",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "<p>Paquete reproducible de cuatro rondas sobre formas HNF, clases R16 y geometría de bloques.</p><p><strong>R22 (R5/Z27, 445 HNF, 64 clases exactas, 324 bloques):</strong> geometría rectangular <code>K_(b,o)</code> con peso constante para los grupos simétricos <code>S^3</code>; la frontera asimétrica rompe rectangularidad y peso.</p><p><strong>R23 (30 subgrupos de <code>P(U_9^3)=C_2^2×C_3^2</code>):</strong> normalidad <code>Perm(3)</code>, anatomía de bloques y censo 30/30; pasan 12/30 y coinciden con <code>H2 ∈ {1,C2^2}</code>, independiente de <code>H3</code>. Preregistra el held-out <code>(5,2,3)</code>.</p><p><strong>R24 corregida (d=5; (5,2,3) sobre Z/125):</strong> 2607 HNF, 775 saturadas; <strong>72 clases R16</strong> por firma (validación exacta en p=3: 64 clases selladas; en p=5 no se ejecutó backtracking exacto, límite declarado); <strong>2186 bloques</strong> mínimos; <strong>120 subgrupos: 24 pasan / 96 fallan</strong>; los 24 son exactamente <code>H4 ∈ {1, C2^2=2G, C4^2}</code> (característicos de <code>C4^2</code>) con <code>H5</code> arbitrario. En las 775 saturadas, <code>beta=0</code> para los 120 y el patrón <code>rect∧wc</code> coincide. La frontera 2-primaria de R23 queda sostenida y refinada.</p><p><strong>R25 corregida:</strong> unifica R23 y R24 corregida: <code>rect∧wc ⇔ H_{p'}</code> característico de la parte mansa <code>P(C_{p'}^3)</code>, independiente de la parte Bockstein. R5/Z27: 12/30 pasan; (5,2,3): 24/120 pasan.</p><p><strong>Errata:</strong> la R24 antigua (d=3, 17 clases/1156 bloques, censo 6/120) y la R25 antigua (<code>G⊆D</code>) quedan invalidadas y no deben citarse; era un error de dimensión. Ver <code>rondas/r24/RECONCILIACION_R24_R25.md</code>.</p><p>Mediciones exactas en los universos indicados; no teoremas generales para todo <code>(p,K,m)</code>. Licencia: código GPL-3.0-or-later; actas, notas, JSON y manifiestos CC BY 4.0.</p>",
+  "description": "<p>Paquete reproducible de rondas R22–R28 sobre formas HNF, clases R16 y geometría de bloques.</p><p><strong>R22 (R5/Z27):</strong> 445 HNF, 64 clases, 324 bloques; geometría rectangular para grupos simétricos S^3 y frontera asimétrica.</p><p><strong>R23 (30 subgrupos de P(U_9^3)=C_2^2×C_3^2):</strong> pasan 12/30 (H2 ∈ {1,C2^2}, H3 arbitrario).</p><p><strong>R24 corregida (d=5; (5,2,3) sobre Z/125):</strong> 2607 HNF, 72 clases R16, 2186 bloques; censo 120: 24/120 pasan (H4 ∈ {1,C2^2=2G,C4^2}, H5 arbitrario); 775 saturadas con beta=0.</p><p><strong>R25 corregida:</strong> rect∧wc ⇔ H_{p'} característico de la parte mansa; R5/Z27 12/30 y (5,2,3) 24/120.</p><p><strong>R25b:</strong> desglose por clase R16 del peso w(H4) en (5,2,3) (P5F023 2/9, P5F016 1/3, pegado −1; ajuste rango-1 exacto 24/24) y órbitas anarmónicas S3 = Weyl(A2) en P^1(F_p) (especial, armónica, equianharmónica si p≡1 mod 3).</p><p><strong>R26 corregida (borde p=2):</strong> convención R18 e=K+1=3, anillo Z/8: 129 formas, 28 saturadas, 36 clases, 70 bloques; rect∧wc pasa 5/5. El artefacto e=2 (Z/4) daba 1/5 con pesos {1,2},{1,4},{1,2,4}. La nota R26 anterior queda superada.</p><p><strong>R27 (sonda p=7, (7,2,3), Z/49, Z/343):</strong> 9009 HNF, 1623 órbitas, 69 etiquetas R16 (68 exactas + etiqueta pesada sintética), 7880 bloques; 7 subgrupos puros de C6^2: pasan 4/7 (características 1,C2^2,C3^2,C6^2; las 3 líneas fallan sólo weight_const); 2793 saturadas con beta=0.</p><p><strong>R28 (H_MECANISMO y cierre p=13):</strong> en p=5,7 el fallo se concentra en 3 bloques especiales S3-estables de 3·2(p−1) formas (24/36) con cámaras de 2(p−1) formas. En (13,2,3) sobre Z/169 (anillo Z/2197, e=3): 95 895 HNF, 16 311 órbitas, 68 clases exactas + etiqueta pesada sintética (69), 88 898 bloques {1:88311,3:6,6:1,12:576,72:3,432:1}; 3 bloques especiales de 72 (34845,66195,82338) S3-estables sin formas pesadas y 1 regular de 432; 30 927 saturadas. Los 9 subgrupos S3-invariantes (6 GL2-característicos {1,C2^2,C4^2}×{1,C3^2} + 3 candidatos extra {1,C2^2,C4^2}×L_*, L_*=<(4,8)>, órdenes 3,12,48) pasan rect∧wc en universo y saturado; el control negativo N=<(1,0)> falla sólo weight_const en exactamente los 3 bloques especiales (pesos {1,12}); auditorías L2/L3 True; beta_sat=0. Predicción H_MECANISMO: 9/90 (los 9 que pasan verificados; 81 restantes no enumerados).</p><p><strong>Nomenclatura:</strong> en p=3,5,7,13 todas las componentes medidas son bipartitas completas (all_complete_bipartite=True); el campo all_rectangular es cbp ∧ wc; el único criterio discriminante es weight_const.</p><p><strong>Erratas:</strong> R24 antigua (d=3) y R25 antigua (G⊆D) invalidadas; R26 anterior (e=2, Z/4) superada por e=3 (Z/8).</p><p>Mediciones exactas en los universos declarados; no teoremas generales. Abiertos: fórmula general de beta y s(p−1), m≥4. Licencia: código GPL-3.0-or-later; notas, JSON y manifiestos CC BY 4.0. v1.1.0 publicada en Zenodo con DOI de versión 10.5281/zenodo.25726478 bajo el DOI conceptual 10.5281/zenodo.25541117.</p>",
   "language": "spa",
   "license": "cc-by-4.0",
   "access_right": "open",
-  "version": "1.0.0",
-  "publication_date": "2026-12-22",
+  "version": "1.1.0",
+  "publication_date": "2026-12-28",
   "creators": [
     {
       "name": "Román Martínez, José Alexis",
@@ -21,8 +21,10 @@
     "finite abelian groups",
     "subgroup census",
     "block geometry",
-    "isomorphism classification",
+    "Weyl group A2",
+    "S3 invariant subgroups",
     "Z/125",
+    "Z/169",
     "reproducibility"
   ],
   "related_identifiers": [
@@ -31,7 +33,19 @@
       "relation": "isSupplementTo",
       "resource_type": "software",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25541117",
+      "relation": "isPartOf",
+      "resource_type": "publication",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25541118",
+      "relation": "isNewVersionOf",
+      "resource_type": "publication",
+      "scheme": "doi"
     }
   ],
-  "notes": "Paquete reproducible R22–R25 corregido (R24 d=5) con sellos SHA-256. Código GPL-3.0-or-later; actas, notas, JSON y manifiestos CC BY 4.0. Repositorio: https://github.com/alexisromtz-lab/geometria-modulos-r22-r25 (tag v1.0.0). La R24/R25 antiguas (d=3) quedan invalidadas."
+  "notes": "Paquete reproducible R22–R28 corregido con sellos SHA-256. Código GPL-3.0-or-later; actas, notas, JSON y manifiestos CC BY 4.0. Repositorio: https://github.com/alexisromtz-lab/geometria-modulos-r22-r25. v1.0.0 depositada (DOI 10.5281/zenodo.25541118); v1.1.0 publicada en Zenodo (registro 25726478, DOI de versión 10.5281/zenodo.25726478) y en GitHub (tag/release v1.1.0) bajo el DOI conceptual 10.5281/zenodo.25541117. La R24/R25 antiguas (d=3) y la R26 anterior (e=2) quedan invalidadas o superadas."
 }

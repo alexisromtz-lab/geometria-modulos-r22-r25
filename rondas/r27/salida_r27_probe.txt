@@ -1,0 +1,73 @@
+SONDA R27 (7,2,3): 4 caracteristicas + 3 lineas representativas de C6^2
+Formas HNF: 9009; clases R16: 72; bloques R16: 7880; universo: 9009; saturado D_vis=(0,0,2): 2793
+Predicciones preregistradas: cbp=True y wc=True exactamente en las 4 caracteristicas; las 3 lineas fallan wc (4/7 pasan rect).
+
+[1] (caracteristica, |H|=1) equiv R16=1/1
+  universo: rect=True (cbp=True, wc=True), star=True, beta=0, pesos={'1': 9009}
+    V=16889 E=9009 C=7880 B=7880 O=9009
+    comp={'K_1_1_w_1': 7689, 'K_1_108_w_1': 1, 'K_1_3_w_1': 6, 'K_1_36_w_1': 3, 'K_1_6_w_1': 181}
+  saturado: rect=True (cbp=True, wc=True), star=True, beta=0, pesos={'1': 2793}
+    V=5442 E=2793 C=2649 B=2649 O=2793
+    comp={'K_1_1_w_1': 2646, 'K_1_108_w_1': 1, 'K_1_3_w_1': 1, 'K_1_36_w_1': 1}
+  auditoria L2=True L3=True edges=2793
+
+[C2^2] (caracteristica, |H|=4) equiv R16=1/1
+  universo: rect=True (cbp=True, wc=True), star=False, beta=180, pesos={'1': 7713, '2': 594, '4': 27}
+    V=10301 E=8334 C=2147 B=7880 O=2421
+    comp={'K_1_1_w_1': 3, 'K_1_18_w_2': 3, 'K_1_27_w_4': 1, 'K_1_3_w_1': 6, 'K_1_6_w_1': 1, 'K_2_1_w_1': 243, 'K_2_3_w_2': 90, 'K_4_1_w_1': 1800}
+  saturado: rect=True (cbp=True, wc=True), star=True, beta=0, pesos={'1': 2649, '2': 18, '4': 27}
+    V=3390 E=2694 C=696 B=2649 O=741
+    comp={'K_1_18_w_2': 1, 'K_1_27_w_4': 1, 'K_1_3_w_1': 1, 'K_2_1_w_1': 63, 'K_4_1_w_1': 630}
+  auditoria L2=True L3=True edges=2694
+
+[C3^2] (caracteristica, |H|=9) equiv R16=1/1
+  universo: rect=True (cbp=True, wc=True), star=False, beta=120, pesos={'1': 7713, '3': 396, '9': 12}
+    V=9037 E=8121 C=1036 B=7880 O=1157
+    comp={'K_1_1_w_1': 3, 'K_1_12_w_3': 3, 'K_1_12_w_9': 1, 'K_1_3_w_1': 6, 'K_1_6_w_1': 1, 'K_3_1_w_1': 162, 'K_3_2_w_3': 60, 'K_9_1_w_1': 800}
+  saturado: rect=True (cbp=True, wc=True), star=True, beta=0, pesos={'1': 2649, '3': 12, '9': 12}
+    V=2998 E=2673 C=325 B=2649 O=349
+    comp={'K_1_12_w_3': 1, 'K_1_12_w_9': 1, 'K_1_3_w_1': 1, 'K_3_1_w_1': 42, 'K_9_1_w_1': 280}
+  auditoria L2=True L3=True edges=2673
+
+[C6^2] (caracteristica, |H|=36) equiv R16=1/1
+  universo: rect=True (cbp=True, wc=True), star=True, beta=0, pesos={'1': 7713, '6': 198, '36': 3}
+    V=8239 E=7914 C=325 B=7880 O=359
+    comp={'K_1_1_w_1': 3, 'K_1_3_w_1': 6, 'K_1_3_w_36': 1, 'K_1_6_w_1': 1, 'K_1_6_w_6': 3, 'K_36_1_w_1': 200, 'K_6_1_w_1': 81, 'K_6_1_w_6': 30}
+  saturado: rect=True (cbp=True, wc=True), star=True, beta=0, pesos={'1': 2649, '6': 6, '36': 3}
+    V=2752 E=2658 C=94 B=2649 O=103
+    comp={'K_1_3_w_1': 1, 'K_1_3_w_36': 1, 'K_1_6_w_6': 1, 'K_36_1_w_1': 70, 'K_6_1_w_1': 21}
+  auditoria L2=True L3=True edges=2658
+
+[C2_line] (linea, |H|=2) equiv R16=1/1
+  universo: rect=False (cbp=True, wc=False), star=False, beta=300, pesos={'1': 8469, '2': 270}
+    V=12497 E=8739 C=4058 B=7880 O=4617
+    comp={'K_1_1_w_1': 165, 'K_1_24_w_mixed': 3, 'K_1_3_w_1': 6, 'K_1_3_w_2': 60, 'K_1_54_w_2': 1, 'K_1_6_w_1': 1, 'K_2_1_w_1': 3762, 'K_2_6_w_1': 60}
+  saturado: rect=False (cbp=True, wc=False), star=True, beta=0, pesos={'1': 2661, '2': 66}
+    V=4074 E=2727 C=1347 B=2649 O=1425
+    comp={'K_1_1_w_1': 42, 'K_1_24_w_mixed': 1, 'K_1_3_w_1': 1, 'K_1_54_w_2': 1, 'K_2_1_w_1': 1302}
+  auditoria L2=True L3=True edges=2727
+
+[C3_line] (linea, |H|=3) equiv R16=1/1
+  universo: rect=False (cbp=True, wc=False), star=False, beta=400, pesos={'1': 8469, '3': 180}
+    V=11033 E=8649 C=2784 B=7880 O=3153
+    comp={'K_1_1_w_1': 165, 'K_1_2_w_3': 60, 'K_1_20_w_mixed': 3, 'K_1_3_w_1': 6, 'K_1_36_w_3': 1, 'K_1_6_w_1': 1, 'K_3_1_w_1': 2508, 'K_3_6_w_1': 40}
+  saturado: rect=False (cbp=True, wc=False), star=True, beta=0, pesos={'1': 2661, '3': 44}
+    V=3618 E=2705 C=913 B=2649 O=969
+    comp={'K_1_1_w_1': 42, 'K_1_20_w_mixed': 1, 'K_1_3_w_1': 1, 'K_1_36_w_3': 1, 'K_3_1_w_1': 868}
+  auditoria L2=True L3=True edges=2705
+
+[C6_line] (linea, |H|=6) equiv R16=1/1
+  universo: rect=False (cbp=True, wc=False), star=False, beta=500, pesos={'1': 8469, '6': 90}
+    V=9569 E=8559 C=1510 B=7880 O=1689
+    comp={'K_1_1_w_1': 165, 'K_1_1_w_6': 60, 'K_1_16_w_mixed': 3, 'K_1_18_w_6': 1, 'K_1_3_w_1': 6, 'K_1_6_w_1': 1, 'K_6_1_w_1': 1254, 'K_6_6_w_1': 20}
+  saturado: rect=False (cbp=True, wc=False), star=True, beta=0, pesos={'1': 2661, '6': 22}
+    V=3162 E=2683 C=479 B=2649 O=513
+    comp={'K_1_1_w_1': 42, 'K_1_16_w_mixed': 1, 'K_1_18_w_6': 1, 'K_1_3_w_1': 1, 'K_6_1_w_1': 434}
+  auditoria L2=True L3=True edges=2683
+
+VEREDICTO PROBE:
+  rect ambos subsets: ['1', 'C2^2', 'C3^2', 'C6^2']
+  wc ambos subsets: ['1', 'C2^2', 'C3^2', 'C6^2']
+  cbp ambos subsets: ['1', 'C2^2', 'C3^2', 'C6^2', 'C2_line', 'C3_line', 'C6_line']
+  equivariancia: {'1': '1/1', 'C2^2': '1/1', 'C3^2': '1/1', 'C6^2': '1/1', 'C2_line': '1/1', 'C3_line': '1/1', 'C6_line': '1/1'}
+  auditoria L2&L3: {'1': True, 'C2^2': True, 'C3^2': True, 'C6^2': True, 'C2_line': True, 'C3_line': True, 'C6_line': True}

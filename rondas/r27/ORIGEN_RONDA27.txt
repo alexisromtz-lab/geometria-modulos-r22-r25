@@ -1,0 +1,44 @@
+ORIGEN ARCHIVO — RONDA 27 (sonda p=7, (7,2,3), Z/49, anillo Z/343 e=3)
+
+Fecha: 2026-12-22; integrada a v1.1.0 el 2026-12-28.
+Tipo: sonda preregistrada sobre 7 subgrupos puros de la parte mansa C6^2.
+
+Dependencias (solo lectura): rondas/r24 (R24 corregida), R26 corregida.
+
+Resultado literal:
+  9009 formas HNF; 1623 orbitas colperm; 69 etiquetas R16 (68 exactas +
+  1 sintetica pesada P7F000); 7880 bloques
+  {1:7689, 3:6, 6:181, 36:3, 108:1}; 2793 saturadas D_vis=(0,0,2).
+  7 subgrupos: pasan rect&wc exactamente 1, C2^2, C3^2, C6^2 (4/7);
+  las 3 lineas C2, C3, C6 fallan solo weight_const (cbp=True). Equivariancia 1/1;
+  L2/L3 True; beta_sat=0; consistencia universo/saturado.
+
+Contenido:
+  PRERREGISTRO_R27.md        - preregistro previo a la sonda
+  sonda_r27_p7.py            - sonda exacta de los 7 subgrupos
+  test_r27_probe.py          - test unittest (5 asserts, RC 0)
+  resultado_r27_probe.json   - resultado completo
+  salida_r27_probe.txt       - log literal
+  base_geometria.py          - funciones de geometria (HNF, orbitas, incidencia)
+  p7_forms.txt               - 9009 formas HNF (id + 9 entradas)
+  p7_blocks.txt              - particion block_of (7880 bloques)
+  p7_actions.bin             - acciones de los 36 elementos de la sonda C6^2
+  p7_probe_elems.txt         - elementos de la sonda C6^2
+  p7_class_id.txt            - etiquetas R16 (69 etiquetas) por forma
+  clases_r16_p7.json         - clases R16 p=7 (tamano y firma)
+  p7_colperm_reps.txt        - 1623 representantes colperm
+  p7_colperm_map.json        - reps -> miembros de orbita
+  p7_reps_sig_e3_u16.txt     - firmas R16 u16 de los 1188 reps no pesados + P7F000
+  p7_nonheavy_sig.txt        - firmas u16 de 1149 reps no pesados (sellado R26)
+  p7_cut150.log              - 39 firmas u16 extra + 435 CUT
+  p7_reps_sig_e3_fast5_uint8_BUG.txt - corrida uint8 (72 clases) solo diagnostico
+  REPORTE_CIERRE_R27.md      - reporte de cierre de la subtabla p=7
+  bloques_acciones_p7.cpp    - generador C++ de bloques y acciones
+  closure_sig_fast5_timed.cpp- generador C++ de firmas R16 (e=3, Key uint8_t BUG)
+  closure_sig_fast5_u16.cpp  - generador C++ correcto (Key uint16_t)
+  NOTA_H_RONDA27.md          - nota de ronda
+  ORIGEN_RONDA27.txt         - este archivo
+  MANIFEST.sha256            - hashes de todos los ficheros
+
+Estado:
+  v1.1.0 en preparacion local; sin deposito Zenodo ni push.

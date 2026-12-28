@@ -1,0 +1,15 @@
+// R26 CORREGIDA: (2,2,3) level q=4, anillo Z/8 (e=3)
+// e=3 classes=36 blocks=70 sizes={1: 53, 3: 10, 4: 1, 6: 4, 9: 2} sat_blocks=16
+// e=2 classes=6 blocks=6 sizes={1: 1, 5: 1, 11: 1, 16: 1, 30: 1, 66: 1} sat_blocks=2
+// e=3 CORRECTO 1                rect=True wc=True cbp=True star=True beta=0 | sat rect=True wc=True | k_b={1: 70} w=['1']
+// e=3 CORRECTO C2_line<1,3>     rect=True wc=True cbp=True star=True beta=0 | sat rect=True wc=True | k_b={1: 38, 2: 32} w=['1', '2']
+// e=3 CORRECTO C2_line<3,1>     rect=True wc=True cbp=True star=True beta=0 | sat rect=True wc=True | k_b={1: 38, 2: 32} w=['1', '2']
+// e=3 CORRECTO C2_line<3,3>     rect=True wc=True cbp=True star=True beta=0 | sat rect=True wc=True | k_b={1: 38, 2: 32} w=['1', '2']
+// e=3 CORRECTO C2^2             rect=True wc=True cbp=True star=True beta=0 | sat rect=True wc=True | k_b={1: 24, 2: 42, 4: 4} w=['1', '4']
+// e=2 ARTEFACTO 1                rect=True wc=True cbp=True star=True beta=0 | sat rect=True wc=True | k_b={1: 6} w=['1']
+// e=2 ARTEFACTO C2_line<1,3>     rect=False wc=False cbp=True star=True beta=0 | sat rect=False wc=False | k_b={1: 6} w=['1', '2']
+// e=2 ARTEFACTO C2_line<3,1>     rect=False wc=False cbp=True star=True beta=0 | sat rect=False wc=False | k_b={1: 6} w=['1', '2']
+// e=2 ARTEFACTO C2_line<3,3>     rect=False wc=False cbp=True star=True beta=0 | sat rect=False wc=False | k_b={1: 6} w=['1', '2']
+// e=2 ARTEFACTO C2^2             rect=False wc=False cbp=True star=True beta=0 | sat rect=False wc=False | k_b={1: 6} w=['1', '2', '4']
+// pasan e=3: 5/5; pasan e=2: 1/5
+// VEREDICTO: SOSTENIDA (5/5 pasan rect∧wc)

@@ -1,0 +1,402 @@
+{
+  "linea": "R27/R28",
+  "enunciado": "H_MECANISMO: para p primo impar, (p,K=2,m=3), rect & weight_const sobre el grafo bloque x orbita de la parte mansa <=> H <= (Z/(p-1))^2 es S3=Weyl(A2)-invariante",
+  "nota_terminologia": {
+    "complete_bipartite": true,
+    "weight_const": "unico criterio que falla en los datos sellados p=3,5,7 y en la sonda p=13",
+    "rect_en_json": "all_rectangular = all_complete_bipartite AND all_weight_const; por eso rect=False cuando falla wc",
+    "cbp_no_falla": "en p=3,5,7 y p=13 todas las componentes medidas son bipartitas completas"
+  },
+  "p3": {
+    "subgrupos_mansa": 5,
+    "s3_invariantes": 2,
+    "pasan": 2,
+    "total_con_bockstein_pasan": 12,
+    "total_con_bockstein": 30,
+    "nota": "GL2-caracteristico = S3-invariante = 2; coincidencia accidental"
+  },
+  "p5": {
+    "formas": 2607,
+    "bloques": 2186,
+    "tamanos_bloque": {
+      "1": 2079,
+      "3": 6,
+      "4": 96,
+      "6": 1,
+      "24": 3,
+      "48": 1
+    },
+    "bloques_especiales_24": [
+      11,
+      208,
+      213
+    ],
+    "bloque_regular_48": [
+      67
+    ],
+    "subgrupos_mansa": 15,
+    "s3_invariantes_y_pasan": 3,
+    "total_con_bockstein_pasan": 24,
+    "total_con_bockstein": 120,
+    "fallos": [
+      {
+        "tipo": "C2_linea",
+        "orbita_s3": 3,
+        "beta": 96,
+        "camaras": "Fix(H_i) 3x8",
+        "pesos": {
+          "1": 8,
+          "2": 8
+        }
+      },
+      {
+        "tipo": "C4_linea_canonica",
+        "orbita_s3": 3,
+        "beta": 144,
+        "camaras": "Fix(H_i) 3x8",
+        "pesos": {
+          "1": 8,
+          "4": 4
+        }
+      },
+      {
+        "tipo": "C4_linea_no_canonica",
+        "orbita_s3": 3,
+        "beta": 160,
+        "camaras": "Fix(2H_i) 3x8",
+        "pesos": {
+          "2": 4,
+          "4": 4
+        }
+      },
+      {
+        "tipo": "C4xC2",
+        "orbita_s3": 3,
+        "beta": 48,
+        "camaras": "Fix(2H_i) 3x8",
+        "pesos": {
+          "2": 4,
+          "4": 4
+        }
+      }
+    ],
+    "componentes_mixtas_por_fallo": 3,
+    "componentes_mixtas_son_bloques_24": true,
+    "complete_bipartite_todos": true
+  },
+  "p7": {
+    "formas": 9009,
+    "bloques": 7880,
+    "tamanos_bloque": {
+      "1": 7689,
+      "3": 6,
+      "6": 181,
+      "36": 3,
+      "108": 1
+    },
+    "bloques_especiales_36": [
+      15,
+      500,
+      507
+    ],
+    "bloque_regular_108": [
+      119
+    ],
+    "subgrupos_mansa": 30,
+    "s3_invariantes_y_pasan": 6,
+    "ordenes_s3_invariantes": [
+      1,
+      4,
+      9,
+      3,
+      12,
+      36
+    ],
+    "total_con_bockstein_pasan": 60,
+    "total_con_bockstein": 300,
+    "orbits_fallo": {
+      "tamano_3": 6,
+      "tamano_6": 1,
+      "total_fallos": 24
+    },
+    "camaras_por_tipo": [
+      {
+        "tipo": "orden2",
+        "orbita_s3": 3,
+        "fijacion": "Fix(H_i)",
+        "pesos": {
+          "1": 12,
+          "2": 12
+        }
+      },
+      {
+        "tipo": "orden3",
+        "orbita_s3": 3,
+        "fijacion": "Fix(H_i)",
+        "pesos": {
+          "1": 12,
+          "3": 8
+        }
+      },
+      {
+        "tipo": "orden6_split_C6",
+        "orbita_s3": 3,
+        "fijacion": "Fix(H_i)",
+        "pesos": {
+          "1": 12,
+          "6": 4
+        }
+      },
+      {
+        "tipo": "orden6_no_split",
+        "orbita_s3": 3,
+        "fijacion": "Fix(3H_i)",
+        "pesos": {
+          "3": 4,
+          "6": 4
+        }
+      },
+      {
+        "tipo": "orden6_orbita6",
+        "orbita_s3": 6,
+        "fijacion": "camaras de 3 H_i",
+        "pesos": {
+          "2": 6,
+          "3": 4,
+          "6": 2
+        }
+      },
+      {
+        "tipo": "orden12",
+        "orbita_s3": 3,
+        "fijacion": "Fix(A_i) linea C6",
+        "pesos": {
+          "2": 6,
+          "6": 4
+        }
+      },
+      {
+        "tipo": "orden18",
+        "orbita_s3": 3,
+        "fijacion": "Fix(A_i) linea C6",
+        "pesos": {
+          "3": 4,
+          "6": 4
+        }
+      }
+    ],
+    "componentes_mixtas_por_fallo": 3,
+    "componentes_mixtas_son_bloques_36": true,
+    "complete_bipartite_todos": true
+  },
+  "estrato_saturado": {
+    "dvis": [
+      0,
+      0,
+      2
+    ],
+    "p5": {
+      "formas": 775,
+      "mismo_corte": true,
+      "pasan_tame": 3,
+      "total_tame": 15,
+      "beta_sat": 0
+    },
+    "p7": {
+      "formas": 2793,
+      "mismo_corte": true,
+      "pasan_tame": 6,
+      "total_tame": 30,
+      "beta_sat": 0
+    },
+    "p13": {
+      "formas": 30927,
+      "mismo_corte": true,
+      "pasan_tame": 9,
+      "total_medido": 9,
+      "control_negativo_falla": true,
+      "beta_sat": 0
+    }
+  },
+  "borde_p2": {
+    "fuera_de_H_MECANISMO": true,
+    "r26_e3_Z8": {
+      "pasan": 5,
+      "total": 5
+    },
+    "r26_artefacto_e2_Z4": {
+      "complete_bipartite": 5,
+      "weight_const": 0,
+      "pesos": [
+        1,
+        2,
+        4
+      ]
+    }
+  },
+  "p13_sonda_quirurgica": {
+    "tame": "C12^2 = C4^2 x C3^2",
+    "total_subgrupos_tame": 90,
+    "gl2_caracteristicos": 6,
+    "s3_invariantes": 9,
+    "candidatos_extra": [
+      {
+        "orden": 3,
+        "descripcion": "L_* = <(4,8)>",
+        "elementos": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            4
+          ]
+        ],
+        "beta_univ": 4224,
+        "pasa": true
+      },
+      {
+        "orden": 12,
+        "descripcion": "C2^2 x L_*",
+        "elementos": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            10,
+            8
+          ]
+        ],
+        "beta_univ": 2400,
+        "pasa": true
+      },
+      {
+        "orden": 48,
+        "descripcion": "C4^2 x L_*",
+        "beta_univ": 1056,
+        "pasa": true
+      }
+    ],
+    "L_": "L_* = <(4,8)> en C3^2, anti-diagonal (1,-1) mod 3",
+    "formas": 95895,
+    "orbitas_colperm": 16311,
+    "clases_exactas": 68,
+    "etiqueta_pesada_sintetica": 68,
+    "clases_totales": 69,
+    "reps_no_pesados": 11265,
+    "reps_pesados": 5046,
+    "bloques": 88898,
+    "tamanos_bloque": {
+      "1": 88311,
+      "3": 6,
+      "6": 1,
+      "12": 576,
+      "72": 3,
+      "432": 1
+    },
+    "bloques_especiales_72": [
+      34845,
+      66195,
+      82338
+    ],
+    "bloque_regular_432": [
+      45926
+    ],
+    "bloques_especiales_S3_estables": true,
+    "bloques_especiales_sin_formas_pesadas": true,
+    "clases_bloques_especiales": [
+      33,
+      48,
+      13
+    ],
+    "clase_bloque_regular": 64,
+    "grupo_W": "P(U_169^3)=U_169^2 orden 24336, g=2, phi=156",
+    "subgrupos_evaluados": 10,
+    "subgrupos_pasan_universo_y_saturado": [
+      "1",
+      "C2^2",
+      "C4^2",
+      "C3^2",
+      "C2^2xC3^2",
+      "C4^2xC3^2",
+      "L_*",
+      "C2^2xL_*",
+      "C4^2xL_*"
+    ],
+    "control_negativo": {
+      "nombre": "N=<(1,0)>",
+      "orden": 12,
+      "s3_invariante": false,
+      "rect": false,
+      "cbp": true,
+      "wc": false,
+      "componentes_mixtas": 3,
+      "bloques_mixtos": [
+        34845,
+        66195,
+        82338
+      ],
+      "pesos": [
+        1,
+        12
+      ]
+    },
+    "auditoria_L2_L3": true,
+    "beta_sat": 0,
+    "veredicto": "9/90 predicho por H_MECANISMO: los 9 S3-invariantes (6 GL2-caracteristicos + 3 candidatos extra) verificados pasan rect&wc en universo y saturado; control negativo N=<(1,0)> falla solo weight_const en exactamente los 3 bloques especiales. Los 81 subgrupos restantes no se enumeraron (no se abrio censo de 90).",
+    "estado": "cerrado empiricamente (sonda quirurgica) el 2026-12-28; ver investigacion-geometria-modulos-r27-p13/"
+  },
+  "prediccion_m4": {
+    "H_ANOMALIA_DIVIDE_M": "en F_q^m la interseccion trivial vs aumento es no trivial exactamente cuando q | m",
+    "m3": "anomalia en q=3 (anti-diagonal a+b=0, punto fijo (1,-1) en P1(F3))",
+    "m4": "la anomalia debe saltar a q=2 y q=3 deja de ser especial",
+    "falsador": "buscar en (p,K=2,m=4), p=3 o 5, subgrupos S4-invariantes no GL3-caracteristicos ligados a q=2"
+  },
+  "p13_sonda_quirurgica_nota": "block_of reconstruido con 88,898 bloques; equivariancia R16 verificada; D_vis=(0,0,2) tiene 30,927 formas; auditorias L2/L3 True en las 10 sondas."
+}

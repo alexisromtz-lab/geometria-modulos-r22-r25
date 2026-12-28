@@ -2,5 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 geometria-modulos-r22-r25-v1.0.0.tar.gz
+geometria-modulos-r22-r25-v1.1.0.tar.gz
 SHA256SUMS_PUBLICACION.txt
 receipt_zenodo.json

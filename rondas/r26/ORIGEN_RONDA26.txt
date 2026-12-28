@@ -1,0 +1,32 @@
+ORIGEN ARCHIVO — RONDA 26 CORREGIDA (borde p=2, anillo Z/8 e=3)
+
+Fecha: 2026-12-22; conciliacion integrada a v1.1.0 el 2026-12-28.
+Tipo: correccion de implementacion y reconciliacion del artefacto e=2 (Z/4).
+
+Dependencias (solo lectura): convencion R18 (Z/p^{K+1}), R16, R22-R25.
+
+Resultado literal:
+  e=3 CORRECTO (Z/8): 36 clases, 70 bloques {1:53,3:10,4:1,6:4,9:2},
+    16 bloques saturados; pasan rect&wc 5/5 (129 formas y 28 saturadas);
+    equivariancia 1/1; L2/L3 True; beta=0; todos cbp=wc=True.
+  e=2 ARTEFACTO (Z/4): 6 clases, 6 bloques {1,5,11,16,30,66}; pasa 1/5;
+    cbp=True en 5/5, wc falla con pesos {1,2},{1,4},{1,2,4}.
+  Veredicto: H_R26_BORDE_P2 SOSTENIDA (5/5) en el modelo correcto.
+
+Contenido:
+  NOTA_H_RONDA26.md               - nota reconciliada (autoritativa)
+  CORRECCION_R26_E3.md            - nota de correccion original
+  NOTA_R26_ANTERIOR_SUPERADA.md   - nota previa (artefacto e=2), superada
+  sonda_r26_corregida.py          - sonda comparativa e=3 vs e=2
+  test_r26_corregida.py           - 6 tests unittest (RC 0)
+  base_geometria.py               - funciones de geometria
+  closure_sig.cpp                 - generador C++ de firmas R16
+  p2_forms_e2.txt, p2_forms_e3.txt- 129 formas (mismos datos, dos e)
+  p2_sig_e2.txt, p2_sig_e3.txt    - firmas R16 e=2 y e=3
+  resultado_r26_corregida.json    - resultado completo
+  salida_r26_corregida.txt        - log literal
+  ORIGEN_RONDA26.txt              - este archivo
+  MANIFEST.sha256                 - hashes de todos los ficheros
+
+Estado:
+  v1.1.0 en preparacion local; sin deposito Zenodo ni push.

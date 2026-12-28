@@ -1,0 +1,57 @@
+P tables 0.4
+D_vis hist {(0, 0, 0): 1, (0, 0, 1): 183, (0, 0, 2): 30927, (0, 1, 2): 33489, (0, 2, 2): 30927, (1, 2, 2): 367, (2, 2, 2): 1} sat 30927 t 3.6
+S3-inv 1 True (esperado True )
+S3-inv C2^2 True (esperado True )
+S3-inv C4^2 True (esperado True )
+S3-inv C3^2 True (esperado True )
+S3-inv C2^2xC3^2 True (esperado True )
+S3-inv C4^2xC3^2 True (esperado True )
+S3-inv L_* True (esperado True )
+S3-inv C2^2xL_* True (esperado True )
+S3-inv C4^2xL_* True (esperado True )
+S3-inv N=<(1,0)> False (esperado False )
+[1] (caracteristico, |H|=1) L2=True L3=True
+  UNIV: rect=True cbp=True wc=True star=True beta=0 B=88898 O=95895 C=88898 types={'K_1_1_w_1': 88311, 'K_1_12_w_1': 576, 'K_1_3_w_1': 6, 'K_1_432_w_1': 1, 'K_1_6_w_1': 1, 'K_1_72_w_1': 3}
+  SAT : rect=True cbp=True wc=True star=True beta=0 B=30423 O=30927 C=30423
+  dt 0.9
+[C2^2] (caracteristico, |H|=4) L2=True L3=True
+  UNIV: rect=True cbp=True wc=True star=False beta=1440 B=88898 O=24453 C=22784 types={'K_1_1_w_1': 3, 'K_1_108_w_4': 1, 'K_1_3_w_1': 6, 'K_1_36_w_2': 3, 'K_1_6_w_1': 1, 'K_2_1_w_1': 810, 'K_2_6_w_2': 288, 'K_4_1_w_1': 21672}
+  SAT : rect=True cbp=True wc=True star=True beta=0 B=30423 O=7869 C=7725
+  dt 0.6
+[C4^2] (caracteristico, |H|=16) L2=True L3=True
+  UNIV: rect=True cbp=True wc=True star=False beta=864 B=88898 O=6363 C=5981 types={'K_1_1_w_1': 3, 'K_1_18_w_4': 3, 'K_1_27_w_16': 1, 'K_1_3_w_1': 6, 'K_1_6_w_1': 1, 'K_16_1_w_1': 5418, 'K_4_1_w_1': 405, 'K_4_3_w_4': 144}
+  SAT : rect=True cbp=True wc=True star=True beta=0 B=30423 O=2037 C=1992
+  dt 0.3
+[C3^2] (caracteristico, |H|=9) L2=True L3=True
+  UNIV: rect=True cbp=True wc=True star=False beta=1152 B=88898 O=11087 C=10378 types={'K_1_1_w_1': 3, 'K_1_24_w_3': 3, 'K_1_3_w_1': 6, 'K_1_48_w_9': 1, 'K_1_6_w_1': 1, 'K_3_1_w_1': 540, 'K_3_4_w_3': 192, 'K_9_1_w_1': 9632}
+  SAT : rect=True cbp=True wc=True star=True beta=0 B=30423 O=3559 C=3487
+  dt 0.3
+[C2^2xC3^2] (caracteristico, |H|=36) L2=True L3=True
+  UNIV: rect=True cbp=True wc=True star=False beta=480 B=88898 O=2945 C=2788 types={'K_1_1_w_1': 3, 'K_1_12_w_36': 1, 'K_1_12_w_6': 3, 'K_1_3_w_1': 6, 'K_1_6_w_1': 1, 'K_36_1_w_1': 2408, 'K_6_1_w_1': 270, 'K_6_2_w_6': 96}
+  SAT : rect=True cbp=True wc=True star=True beta=0 B=30423 O=937 C=913
+  dt 0.3
+[C4^2xC3^2] (caracteristico, |H|=144) L2=True L3=True
+  UNIV: rect=True cbp=True wc=True star=True beta=0 B=88898 O=833 C=799 types={'K_1_1_w_1': 3, 'K_1_3_w_1': 6, 'K_1_3_w_144': 1, 'K_1_6_w_1': 1, 'K_1_6_w_12': 3, 'K_12_1_w_1': 135, 'K_12_1_w_12': 48, 'K_144_1_w_1': 602}
+  SAT : rect=True cbp=True wc=True star=True beta=0 B=30423 O=259 C=250
+  dt 0.3
+[L_*] (candidato_extra, |H|=3) L2=True L3=True
+  UNIV: rect=True cbp=True wc=True star=False beta=4224 B=88898 O=31983 C=29642 types={'K_1_1_w_1': 3, 'K_1_144_w_3': 1, 'K_1_24_w_3': 3, 'K_1_3_w_1': 6, 'K_1_6_w_1': 1, 'K_3_1_w_1': 29436, 'K_3_12_w_1': 192}
+  SAT : rect=True cbp=True wc=True star=True beta=0 B=30423 O=10311 C=10143
+  dt 0.4
+[C2^2xL_*] (candidato_extra, |H|=12) L2=True L3=True
+  UNIV: rect=True cbp=True wc=True star=False beta=2400 B=88898 O=8169 C=7604 types={'K_1_1_w_1': 3, 'K_1_12_w_6': 3, 'K_1_3_w_1': 6, 'K_1_36_w_12': 1, 'K_1_6_w_1': 1, 'K_12_1_w_1': 7224, 'K_6_1_w_1': 270, 'K_6_6_w_2': 96}
+  SAT : rect=True cbp=True wc=True star=True beta=0 B=30423 O=2625 C=2577
+  dt 0.3
+[C4^2xL_*] (candidato_extra, |H|=48) L2=True L3=True
+  UNIV: rect=True cbp=True wc=True star=False beta=1056 B=88898 O=2139 C=2003 types={'K_1_1_w_1': 3, 'K_1_3_w_1': 6, 'K_1_6_w_1': 1, 'K_1_6_w_12': 3, 'K_1_9_w_48': 1, 'K_12_1_w_1': 135, 'K_12_3_w_4': 48, 'K_48_1_w_1': 1806}
+  SAT : rect=True cbp=True wc=True star=True beta=0 B=30423 O=681 C=666
+  dt 0.4
+[N=<(1,0)>] (control_negativo, |H|=12) L2=True L3=True
+  UNIV: rect=False cbp=True wc=False star=False beta=3872 B=88898 O=8577 C=8092 types={'K_1_1_w_1': 543, 'K_1_1_w_12': 192, 'K_1_28_w_mixed': 3, 'K_1_3_w_1': 6, 'K_1_36_w_12': 1, 'K_1_6_w_1': 1, 'K_12_1_w_1': 7314, 'K_12_12_w_1': 32}
+  SAT : rect=False cbp=True wc=False star=True beta=0 B=30423 O=2745 C=2681
+  mixed comps univ: [{'b': 1, 'o': 28, 'edges': 28, 'weights': (1, 12), 'blocks_u_first': [34845], 'blocks_u_n': 1}, {'b': 1, 'o': 28, 'edges': 28, 'weights': (1, 12), 'blocks_u_first': [66195], 'blocks_u_n': 1}, {'b': 1, 'o': 28, 'edges': 28, 'weights': (1, 12), 'blocks_u_first': [82338], 'blocks_u_n': 1}]
+  dt 0.4
+
+VEREDICTO pasan ambos: ['1', 'C2^2', 'C4^2', 'C3^2', 'C2^2xC3^2', 'C4^2xC3^2', 'L_*', 'C2^2xL_*', 'C4^2xL_*']
+fallan universo: ['N=<(1,0)>']
+TOTAL 8.2 s

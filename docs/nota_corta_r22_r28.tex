@@ -1,0 +1,626 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\cbp}{\texttt{complete\_bipartite}}
+\newcommand{\wc}{\texttt{weight\_const}}
+\newcommand{\rect}{\texttt{rect}}
+
+\title{\textbf{Geometría de incidencias de módulos R22--R28:\\
+invariancia $\mathrm{Weyl}(A_2)$ y el mecanismo de \texttt{weight\_const}}}
+\author{José Alexis Román Martínez (Alexis Román)\\
+\small ORCID \texttt{0009-0001-9116-075X} · Platino Labs\\
+\small \texttt{alexis\_romtz@hotmail.com}}
+\date{28 de diciembre de 2026 · borrador corto para \texttt{geometria-modulos-r22-r25} v1.1.0\\
+\small DOI conceptual \texttt{10.5281/zenodo.25541117}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Estudiamos la geometría del grafo bipartito \emph{bloque $\times$ órbita} que
+asocia a cada forma de Hermite normal (HNF) de un retículo sobre
+$\Z/p^2\Z$ su clase de cierre R16 y su órbita bajo un subgrupo $H$ del grupo
+proyectivo de unidades. Para $(p,K,m)=(p,2,3)$ medimos que la condición
+$\rect\wedge\wc$ (componentes bipartitas completas y peso de intersección
+constante) sobre la parte mansa se cumple exactamente cuando $H$ es invariante
+bajo el grupo anarmónico $S_3=\mathrm{Weyl}(A_2)$ de permutación de columnas:
+la hipótesis \texttt{H\_MECANISMO}. El mecanismo se concentra en tres bloques
+especiales estables bajo $S_3$ de tamaño $3\cdot 2(p-1)$ y sus tres cámaras
+conjugadas de $2(p-1)$ formas; allí falla \emph{exactamente} la constancia de
+pesos cuando $H$ no es $S_3$-invariante, mientras que todas las componentes
+son siempre bipartitas completas. Verificamos la predicción en $p=3,5,7$ por
+censos exhaustivos y la cerramos quirúrgicamente en $p=13$ (95\,895 formas,
+88\,898 bloques): los 9 subgrupos $S_3$-invariantes (los 6 $\mathrm{GL}_2$-
+característicos más los 3 candidatos extra $\{1,C_2^2,C_4^2\}\times L_*$)
+pasan en universo y estrato saturado, y un control negativo no $S_3$-fijo
+falla únicamente $\wc$ en los tres bloques especiales. Incluimos dos
+erratas explícitas (dimensión $d=3\to 5$ en R24/R25 y anillo $e=2\to 3$ en el
+borde $p=2$) y una nota de nomenclatura: en todos los censos medidos
+$\cbp=\mathrm{True}$; el único criterio discriminante es $\wc$.
+\end{abstract}
+
+\section{Objeto y contexto}
+
+Sea $p$ primo, $K=2$, $m=3$, $q=p^K=p^2$ y $R=\Z/p^{K+1}\Z=\Z/p^3\Z$
+(convención R18). Las \emph{formas} son matrices $3\times 3$ triangulares
+superiores en forma normal de Hermite (HNF) sobre $\Z/q\Z$ con pivotes en
+$\{1,p,p^2\}$: el universo $U_{p}$ de todas las HNF canónicas. En
+$(p,K,m)=(3,2,3)$ hay $445$ formas; en $p=5$, $2\,607$; en $p=7$, $9\,009$;
+en $p=13$, $95\,895$. El grupo de unidades $U_q=(\Z/q\Z)^\times\cong
+C_{p-1}\times C_p$ actúa escalando columnas; la diagonal $\Delta(U_q)$ actúa
+trivialmente sobre las formas, de modo que el grupo proyectivo relevante es
+\[
+  W = P(U_q^3) \cong U_q^2,
+\]
+de orden $((p-1)p)^2$: $36$ en $p=3$, $400$ en $p=5$, $1764$ en $p=7$ y
+$24\,336$ en $p=13$. La parte \emph{mansa} (tame) es
+$C_{p-1}^2 \cong (\Z/(p-1)\Z)^2$; la parte \emph{Bockstein} es $C_p^2$.
+
+Las formas se agrupan en \emph{clases R16} mediante la firma exacta del cierre
+de submódulos de Howe--Römer (generador C++ \texttt{closure\_sig}, anillo
+$\Z/p^{K+1}\Z$, dimensión $d=5$)~\cite{R16}. La firma es invariante por
+permutación de columnas; por eso se calcula sobre los representantes de
+órbita de permutación de columnas y se expande a todo el universo. A partir
+de las etiquetas de clase $c(x)$ se define el \emph{bloque} de $x$ como la
+fibra de la firma completa sobre $W$:
+\[
+  \mathrm{bloque}(x)=\mathrm{bloque}(y)
+  \iff
+  \forall g\in W,\quad c(g\cdot x)=c(g\cdot y).
+\]
+Este refinamiento de las clases R16 es la partición de bloques R16; en
+$p=5$ hay $72$ clases y $2\,186$ bloques, en $p=7$ $69$ etiquetas
+($68$ exactas $+$ la pesada sintética $P7F000$) y $7\,880$ bloques, y en
+$p=13$ $69$ etiquetas ($68$ exactas $+1$ pesada sintética) y $88\,898$
+bloques.
+
+\paragraph{Grafo bloque $\times$ órbita.} Para un subgrupo $H\le W$, sea
+$\Orb_H(x)$ la órbita de $x$ bajo $H$. El grafo bipartito $G_H$ tiene como
+vértices los bloques y las órbitas que aparecen, y como aristas los pares
+$(b,o)$ no vacíos; el \emph{peso} $w(b,o)=|\{x: \mathrm{bloque}(x)=b,\,
+\Orb_H(x)=o\}|$ es el número de formas en la intersección. Denotamos por
+$B,O,V=B+O,E,C$ los recuentos usuales y $\beta=E-V+C=\sum_C (b-1)(o-1)$
+el número de ciclos del grafo. Una componente es \emph{bipartita completa}
+si $E_c=b_c o_c$ y tiene \emph{peso constante} si todas sus aristas tienen
+el mismo $w$. Escribimos
+\[
+  \rect = \bigl(\text{todas las componentes son }\cbp\bigr)
+  \wedge \bigl(\text{todas tienen }\wc\bigr).
+\]
+En los JSON históricos el campo \texttt{all\_rectangular} contiene ambos
+conjuntos; nosotros reportamos $\cbp$ y $\wc$ por separado.
+
+\paragraph{Estrato saturado.} Con $D_{\mathrm{vis}}=(d_1',d_2',d_3')$ las
+valuaciones de los menores de la matriz HNF, el estrato saturado
+$D_{\mathrm{vis}}=(0,0,2)$ contiene $117$ formas en $p=3$, $775$ en $p=5$,
+$2\,793$ en $p=7$ y $30\,927$ en $p=13$; $\beta$ se anula allí en todos los
+grupos medidos.
+
+\paragraph{El grupo $S_3$.} Las permutaciones de las tres columnas de una
+forma inducen sobre $U_q^2\cong (\Z/(p-1)\Z)^2$ (en la parte mansa) el grupo
+$S_3=\mathrm{Weyl}(A_2)$ generado por
+\[
+ \sigma(a,b)=(b,a),\qquad
+ \tau(a,b)=(-a,b-a),\qquad
+ \rho(a,b)=(a-b,-b)
+\]
+(módulo $p-1$). La hipótesis \texttt{H\_MECANISMO} afirma que
+\[
+ \rect\wedge\wc \quad\Longleftrightarrow\quad H\le (\Z/(p-1)\Z)^2
+ \text{ es } S_3\text{-invariante},
+\]
+de forma independiente de la parte Bockstein. En $p=3,5$ los subgrupos
+$S_3$-invariantes coinciden accidentalmente con los característicos de
+$\mathrm{GL}_2$; en $p=7$ divergen ($4$ característicos frente a $6$
+$S_3$-invariantes) y la hipótesis separa ambos criterios.
+
+\subsection{Antecedentes R22--R25}
+
+Las rondas previas fijan el lenguaje y los datos que aquí se generalizan.
+La R22 estudia $R5/\Z/27$ ($p=3$) y establece la geometría rectangular
+simétrica: para los subgrupos simétricos $S^3$ de $U_9^3$, cada componente
+del grafo bloque $\times$ órbita es un $K_{b,o}$ completo con peso constante;
+la frontera asimétrica (una columna o dos columnas simultáneas) rompe
+simultáneamente $\cbp$ y $\wc$. La R23 censa exhaustivamente los $30$
+subgrupos de $P(U_9^3)=C_2^2\times C_3^2$: pasan $12/30$, exactamente
+$H_2\in\{1,C_2^2\}$ con $H_3$ arbitrario; en los $30$ subgrupos del censo
+también $\cbp=\mathrm{True}$ en todas las componentes. La R24 corregida
+($d=5$) mide $(5,2,3)$ sobre $\Z/125$: $2\,607$ formas, $775$ saturadas, $72$
+clases R16, $2\,186$ bloques; censa $120$ subgrupos y pasan $24/120$,
+exactamente $H_4\in\{1,C_2^2=2G,C_4^2\}$ con $H_5$ arbitrario; el testigo
+Bockstein confirma que $\rect\wedge\wc$ depende sólo de la proyección mansa
+mientras que $\beta$ sí cambia con $H_5$. La R25 corregida unifica R23 y R24
+en el criterio ``subgrupo característico de la parte mansa''. La R25b
+desglosa el peso por clase R16 y añade la lectura proyectiva de las órbitas
+anharmónicas; la R26 corregida cierra el borde $p=2$ en $\Z/8$; la R27
+prueba la sonda $(7,2,3)$ que separa $\mathrm{GL}_2$ de $S_3$.
+
+\subsection{Definiciones y lemas operativos}
+
+Una forma HNF de $(p,K,m)=(p,2,3)$ es una matriz
+\[
+ H=\begin{pmatrix}
+ p^{e_0} & a_{01} & a_{02}\\
+ 0 & p^{e_1} & a_{12}\\
+ 0 & 0 & p^{e_2}
+ \end{pmatrix},\qquad e_i\in\{0,1,2\},
+\]
+con $0\le a_{01}<p^{e_1}$, $0\le a_{02},a_{12}<p^{e_2}$ y sujeta a que la
+HNF de filas sobre $\Z/q\Z$ sea idéntica a $H$. El grupo $W=U_q^2$ actúa por
+$H\mapsto \mathrm{HNF}(H\,\mathrm{diag}(1,g_1,g_2))$, y la diagonal
+$\Delta(U_q)$ actúa trivialmente. Las permutaciones de columnas actúan por
+$H\mapsto \mathrm{HNF}(H\Pi_\pi)$ para $\pi\in S_3$.
+
+Los cuatro lemas operativos que usamos en todos los primos son:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item[\textbf{(L1)}] \emph{Equivariancia R16.} La firma de clase $c$ es
+invariante por permutación de columnas; para $g\in W$, la imagen $g(B)$ de
+un bloque $B$ es un bloque. \emph{Prueba:} $c(g\cdot (gh\cdot x))=
+c((gh)\cdot x)$ es el vector de etiquetas reindexado por $g$, de modo que
+la fibra de la firma se transporta a otra fibra.
+\item[\textbf{(L2)}] \emph{Órbitas y estabilizadores.} Para toda forma $x$,
+$|\Orb_H(x)|=|H:\Stab_H(x)|$. Es el lema de órbita--estabilizador aplicado a
+la acción de $H$ sobre las formas.
+\item[\textbf{(L3)}] \emph{Pesos de incidencia.} Sea $k_B=|H\cdot B|$ el
+tamaño de la órbita del bloque $B$ bajo $H$. Si la órbita $O$ toca $B$,
+entonces $w(B,O)\,k_B=|O|=|H:\Stab_H(x)|$ para $x\in B\cap O$. \emph{Prueba:}
+$H$ transporta biyectivamente $B\cap O$ sobre $h(B)\cap O$; sumando sobre
+los $k_B$ bloques de la órbita de $B$ se cubre $O$ exactamente una vez.
+\item[\textbf{(L4)}] \emph{Peso constante.} Una componente tiene $\wc$ sii
+todas sus aristas comparten el cociente $|O|/k_B$. En particular, si $H$ fija
+el bloque ($k_B=1$), el peso es $|H:\Stab_H(x)|$; si permuta bloques, se
+divide por $k_B$.
+\end{enumerate}
+
+Los cuatro lemas se auditaron en todas las aristas de todos los subgrupos
+medidos en $p=2$ (ambos modelos), $p=3$, $p=5$, $p=7$ y la sonda $p=13$:
+las columnas \texttt{L2}/\texttt{L3} de los JSON son \texttt{True} en el
+100\% de los casos.
+
+\section{Resumen de lo verificado y de las erratas}
+
+La Tabla~\ref{tab:resumen} reúne los universos y los recuentos verificados.
+La columna ``pasan'' cuenta subgrupos $H$ de la parte mansa (sin Bockstein)
+en el universo; en los censos con Bockstein se multiplica por el número de
+subgrupos de $C_p^2$ cuando la independencia respecto de la parte Bockstein
+está verificada.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+$p$ & cosmos & formas & clases & bloques & saturadas & subgr.\ mansos & pasan\\
+\midrule
+$3$ & R5/$\Z/27$ & $445$ & $64$ & $324$ & $117$ & $5$ ($\times 6$ Bock.) & $12/30$\\
+$5$ & $(5,2,3)$/$\Z/125$ & $2\,607$ & $72$ & $2\,186$ & $775$ & $15$ ($\times 8$) & $24/120$\\
+$7$ & $(7,2,3)$/$\Z/343$ & $9\,009$ & $69^\star$ & $7\,880$ & $2\,793$ & $30$ ($\times 10$) & $60/300$\\
+$13$ & $(13,2,3)$/$\Z/2197$ & $95\,895$ & $69^\dagger$ & $88\,898$ & $30\,927$ & $90$ & $9/90^\ddagger$\\
+\bottomrule
+\end{tabular}
+\caption{Universos y recuentos verificados. $^\star$ $68$ clases exactas
+sobre las reps no pesadas $+1$ etiqueta sintética $P7F000$ para las $435$
+reps CUT; la corrida con \texttt{Key} \texttt{uint8\_t} truncaba
+$N=343>255$ y daba $72$ etiquetas espurias con la misma partición de bloques.
+$^\dagger$ $68$ clases exactas sobre los $11\,265$ representantes no pesados
+$+1$ etiqueta sintética para los $5\,046$ representantes pesados.
+$^\ddagger$ Sonda quirúrgica: los $9$ $S_3$-invariantes verificados pasan y
+$1$ control negativo falla; los $81$ restantes no se enumeraron.}
+\label{tab:resumen}
+\end{table}
+
+\paragraph{Subgrupos que pasan.} En $p=5$, los $3$ subgrupos $S_3$-
+invariantes de $C_4^2$ son $\{1, C_2^2=2G, C_4^2=G\}$ (coinciden con los
+$\mathrm{GL}_2$-característicos). En $p=7$, los $6$ $S_3$-invariantes de
+$C_6^2\cong C_2^2\times C_3^2$ son
+\[
+ \{1,\; C_2^2,\; C_3^2,\; L_*=\langle(2,4)\rangle,\;
+ C_2^2\times L_*,\; C_6^2\};
+\]
+órdenes $\{1,3,4,9,12,36\}$. Los $24$ subgrupos restantes forman seis
+órbitas $S_3$ de tamaño $3$ y una de tamaño $6$, y $\beta$ es constante
+dentro de cada órbita. En $p=13$, con $C_{12}^2\cong C_4^2\times C_3^2$,
+los $9$ $S_3$-invariantes son los $6$ productos
+$\{1,C_2^2,C_4^2\}\times\{1,C_3^2\}$ más los tres \emph{candidatos extra}
+\[
+ \{1,C_2^2,C_4^2\}\times L_*,\qquad
+ L_*=\langle(4,8)\rangle\subset C_3^2
+\]
+(anti-diagonal $(1,-1)\bmod 3$), de órdenes $3,12,48$.
+
+\paragraph{Erratas gestionadas.} El paquete retracta explícitamente la R24
+antigua y la R25 antigua: usaban $d=3$ en lugar de $d=5$ en la firma R16, lo
+que produjo $17$ clases/$1156$ bloques y un censo $6/120$ inválidos; con
+$d=5$ se reproducen exactamente las $64$ clases selladas en $p=3$ y en $p=5$
+se obtienen $72$ clases y $24/120$. La segunda errata es el borde $p=2$
+(R26): la nota previa declaraba $1/5$ y pesos mezclados
+$\{1,2\},\{1,4\},\{1,2,4\}$; ese resultado es el artefacto de invocar
+\texttt{closure\_sig} con $e=2$ (anillo $\Z/4$). Con la convención R18
+$e=K+1=3$ (anillo $\Z/8$), el mismo universo $129$ formas/$28$ saturadas da
+$36$ clases, $70$ bloques y $5/5$ subgrupos que pasan; ver
+Tabla~\ref{tab:r26}. La discrepancia queda conciliada por el cambio de anillo,
+no por un cambio de datos. Una tercera corrección de integridad es el
+generador de firmas: la clave \texttt{uint8\_t} truncaba $N=343>255$ en
+$p=7$ (daba $4$ etiquetas espurias sobre las $435$ reps pesadas); con
+\texttt{uint16\_t} se obtienen $69$ etiquetas ($68$ exactas $+$ $P7F000$) y
+la partición de $7\,880$ bloques es idéntica. En $p=13$ la corrida
+\texttt{uint16\_t} sobre los $11\,265$ reps no pesados re-verifica las $68$
+clases exactas y los $88\,898$ bloques.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+modelo & anillo & clases & bloques & bloques sat. & pasan (129) & pasan (28)\\
+\midrule
+$e=3$ correcto & $\Z/8$ (\texttt{R6Z}) & $36$ & $70$ & $16$ & $5/5$ & $5/5$\\
+$e=2$ artefacto & $\Z/4$ & $6$ & $6$ & $2$ & $1/5$ & $1/5$\\
+\bottomrule
+\end{tabular}
+\caption{Conciliación R26 del borde $p=2$: el anillo $\Z/8$ ($e=3$) da
+$5/5$; el $\Z/4$ ($e=2$) reproduce el artefacto $1/5$ y los pesos
+$\{1,2\},\{1,4\},\{1,2,4\}$.}
+\label{tab:r26}
+\end{table}
+
+\paragraph{Nomenclatura.} En todos los censos y sondas medidos
+($p=3$: $30$ subgrupos; $p=5$: $120$; $p=7$: los $7$ de la sonda y los $300$
+sellados; $p=13$: los $10$ de la sonda) vale $\cbp=\mathrm{True}$. El campo
+\texttt{all\_rectangular} de los JSON se calculaba como
+$\cbp\wedge\wc$; por tanto, cuando falla $\wc$ también $\rect$ resulta
+\texttt{False}. El único criterio discriminante es $\wc$; esta aclaración
+corrige la redacción previa de la nota R27/R28.
+
+\section{Mecanismo \texttt{H\_MECANISMO} en $p=5$ y $p=7$}
+
+El fallo de $\wc$ no es difuso: se concentra en tres \emph{bloques
+especiales} estables bajo $S_3$. La Tabla~\ref{tab:mecanismo} recoge su
+estructura, verificada directamente sobre los datos sellados.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+ & $p=5$ & $p=7$ & $p=13$ (sonda)\\
+\midrule
+bloques especiales & $3$ de $24$ & $3$ de $36$ & $3$ de $72$\\
+fórmula & $3\cdot 2(p-1)$ & $3\cdot 2(p-1)$ & $3\cdot 2(p-1)$\\
+bloque regular & $1$ de $48$ & $1$ de $108$ & $1$ de $432$\\
+fórmula & $3(p-1)^2$ & $3(p-1)^2$ & $3(p-1)^2$\\
+cámaras por bloque & $3\times 8$ & $3\times 12$ & $3\times 24$ (teórico)\\
+pesos mixtos (línea) & $\{1,2\},\{1,4\},\{2,4\}$ & $\{1,2\},\{1,3\},\{1,6\},\{3,6\}$ & $\{1,12\}$\\
+\bottomrule
+\end{tabular}
+\caption{Bloques especiales que concentran el fallo de $\wc$ en $p=5,7$ y su
+análogo predicho/observado en la sonda de $p=13$ (los $3$ bloques de $72$
+tienen índices $34\,845,66\,195,82\,338$; el regular de $432$ es $45\,926$).}
+\label{tab:mecanismo}
+\end{table}
+
+\paragraph{Estructura de bloques.} En $p=5$, los tamaños de bloque son
+$\{1:2079,\,3:6,\,4:96,\,6:1,\,24:3,\,48:1\}$ ($2\,186$ bloques) y en $p=7$,
+$\{1:7689,\,3:6,\,6:181,\,36:3,\,108:1\}$ ($7\,880$ bloques). En $p=13$
+reproducimos el patrón: $\{1:88311,\,3:6,\,6:1,\,12:576,\,72:3,\,432:1\}$
+($88\,898$ bloques). La Tabla~\ref{tab:bloques} compara las tres
+distribuciones; los tres bloques de tamaño $3\cdot 2(p-1)$ son los bloques
+especiales, y el bloque de tamaño $3(p-1)^2$ es el regular.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+$p$ & $1$ & $3$ & $6$ & $12$ & $72$ & $432$\\
+\midrule
+$5$ ($2\,186$ bloques) & $2\,079$ & $6$ & $1$ & -- & -- & --\\
+$7$ ($7\,880$ bloques) & $7\,689$ & $6$ & $181$ & -- & -- & --\\
+$13$ ($88\,898$ bloques) & $88\,311$ & $6$ & $1$ & $576$ & $3$ & $1$\\
+\bottomrule
+\end{tabular}
+\caption{Tamaños de bloque R16. En $p=5$ aparecen además $96$ bloques de
+tamaño $4$, tres de tamaño $24$ (especiales) y uno de $48$ (regular); en
+$p=7$, tres de tamaño $36$ (especiales) y uno de $108$ (regular). La fila de
+$p=13$ muestra $3$ especiales de $72$ y $1$ regular de $432$.}
+\label{tab:bloques}
+\end{table}
+Los tres bloques especiales son conjuntos de formas
+estables bajo $S_3$ (cada permutación de columnas permuta el bloque consigo
+mismo). En $p=7$ cada bloque especial de $36$ formas tiene seis órbitas $S_3$
+de tamaño $6$; en $p=13$, doce órbitas $S_3$ de tamaño $6$; las ``cámaras''
+relevantes para el mecanismo no son las órbitas de formas bajo $S_3$, sino
+los tres conjuntos de conjugados de $H$ (o de su subgrupo derivado) que fija
+cada órgano, de tamaño $2(p-1)$ cada uno: $8$ en $p=5$, $12$ en $p=7$,
+$24$ en $p=13$. La Tabla~\ref{tab:camaras} resume los tipos observados en
+$p=5$ y $p=7$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llll}
+\toprule
+$p$ & tipo de $H$ (órbita $S_3$) & fijación de cámaras & pesos\\
+\midrule
+$5$ & $C_2$ línea & $\mathrm{Fix}(H_i)$, $3\times 8$ & $\{1:8,\,2:8\}$\\
+$5$ & $C_4$ canónica & $\mathrm{Fix}(H_i)$, $3\times 8$ & $\{1:8,\,4:4\}$\\
+$5$ & $C_4$ no canónica & $\mathrm{Fix}(2H_i)$, $3\times 8$ & $\{2:4,\,4:4\}$\\
+$5$ & $C_4\times C_2$ & $\mathrm{Fix}(2H_i)$, $3\times 8$ & $\{2:4,\,4:4\}$\\
+\midrule
+$7$ & orden $2$ & $\mathrm{Fix}(H_i)$, $3\times 12$ & $\{1:12,\,2:12\}$\\
+$7$ & orden $3$ & $\mathrm{Fix}(H_i)$, $3\times 12$ & $\{1:12,\,3:8\}$\\
+$7$ & orden $6$ split ($C_6$) & $\mathrm{Fix}(H_i)$, $3\times 12$ & $\{1:12,\,6:4\}$\\
+$7$ & orden $6$ no split & $\mathrm{Fix}(3H_i)$, $3\times 12$ & $\{3:4,\,6:4\}$\\
+$7$ & orden $6$ órbita $6$ & cámaras de $3H_i$ & $\{2:6,\,3:4,\,6:2\}$\\
+$7$ & orden $12$ ($A_i$ línea $C_6$) & $\mathrm{Fix}(A_i)$, $3\times 12$ & $\{2:6,\,6:4\}$\\
+$7$ & orden $18$ & $\mathrm{Fix}(A_i)$, $3\times 12$ & $\{3:4,\,6:4\}$\\
+\bottomrule
+\end{tabular}
+\caption{Cámaras y pesos mixtos de las componentes que fallan $\wc$ en los
+tres bloques especiales ($p=5$ y $p=7$).}
+\label{tab:camaras}
+\end{table}
+
+\paragraph{Prueba de mecanismo.} Si $H$ no es $S_3$-invariante, las tres
+cámaras del mismo componente (mismo bloque) tienen estabilizadores
+$H$-distintos: esto fuerza tamaños de órbita distintos y, por la fórmula
+\[
+  |\Orb_H(x)| = |H:\Stab_H(x)|,\qquad
+  w(B,O)\,k_B = |O| \quad (k_B=|H\cdot B|),
+\]
+dentro del mismo componente conviven pesos $\{ |O|/k_B \}$ distintos, y
+$\wc$ falla en las tres componentes sobre los tres bloques especiales. Si
+$H$ es $S_3$-invariante, $S_3$ permuta las cámaras de forma balanceada y
+todos los cocientes coinciden: todas las componentes quedan regulares
+($\cbp$ y $\wc$). Las auditorías L2/L3 se cumplen en todas las aristas de
+todos los grupos medidos (en $p=2$ correcto, $p=3$, $p=5$, $p=7$ y la sonda
+$p=13$).
+
+\section{Cierre quirúrgico de $p=13$}
+
+El caso $p=13$ es el separador directo entre $\mathrm{GL}_2$-característicos
+($6$) y $S_3$-invariantes ($9$): si los tres candidatos extra
+$\{1,C_2^2,C_4^2\}\times L_*$ pasan, la predicción $9/90$ queda confirmada y
+la fórmula $s(p-1)$ explica $p=3,5,7,13$ con la misma regla.
+
+\paragraph{Universo, clases y bloques.} El universo tiene $95\,895$ formas
+HNF y $16\,311$ órbitas de permutación de columnas
+($\{1:9,\,2:9,\,3:630,\,6:15663\}$). El cierre R16 con $e=3$ ($\Z/2197$) sobre
+los $11\,265$ representantes no pesados produce $68$ clases exactas; los
+$5\,046$ representantes pesados (familia $\operatorname{diag}(1,1,169)$
+fuera de $a_{02}=0\vee a_{12}=0\vee a_{02}+a_{12}\equiv 1\bmod 169$) reciben
+la etiqueta sintética $68$ (total $69$). Esta es la misma convención del
+sellado $p=7$ con $69$ etiquetas. La firma sobre las $24\,336$ traslaciones
+$g\in W=U_{169}^2$ (generador $g=2$, orden $156$) define $88\,898$ bloques,
+con el patrón de la Tabla~\ref{tab:mecanismo}. Los tres bloques especiales
+($34\,845$, $66\,195$, $82\,338$) son $S_3$-estables, cada uno con una sola
+clase exacta ($33,48,13$) y sin formas pesadas; el bloque regular de $432$
+es $45\,926$ (clase $64$). La equivariancia R16 se verifica en los
+generadores $\mathrm{act}_1,\mathrm{act}_2$ y en seis elementos de $W$: la
+imagen de un bloque es un bloque y la aplicación inducida es biyectiva.
+
+\paragraph{Subgrupos evaluados.} Se evaluaron $10$ subgrupos en el universo
+y en el estrato saturado $D_{\mathrm{vis}}=(0,0,2)$ ($30\,927$ formas), sin
+abrir el censo de $90$: los $3$ candidatos extra, los $6$
+$\mathrm{GL}_2$-característicos (controles positivos) y $N=\langle(1,0)\rangle$
+(línea no fija por $S_3$, control negativo). La Tabla~\ref{tab:p13} da el
+veredicto.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrccr}
+\toprule
+subgrupo & tipo & orden & $\beta$ univ. & $\rect\wedge\wc$ (univ./sat.) & $\beta$ sat.\\
+\midrule
+$1$ & $\mathrm{GL}_2$-car. & $1$ & $0$ & True / True & $0$\\
+$C_2^2$ & $\mathrm{GL}_2$-car. & $4$ & $1440$ & True / True & $0$\\
+$C_4^2$ & $\mathrm{GL}_2$-car. & $16$ & $864$ & True / True & $0$\\
+$C_3^2$ & $\mathrm{GL}_2$-car. & $9$ & $1152$ & True / True & $0$\\
+$C_2^2\times C_3^2$ & $\mathrm{GL}_2$-car. & $36$ & $480$ & True / True & $0$\\
+$C_4^2\times C_3^2$ & $\mathrm{GL}_2$-car. & $144$ & $0$ & True / True & $0$\\
+$L_*=\langle(4,8)\rangle$ & candidato extra & $3$ & $4224$ & True / True & $0$\\
+$C_2^2\times L_*$ & candidato extra & $12$ & $2400$ & True / True & $0$\\
+$C_4^2\times L_*$ & candidato extra & $48$ & $1056$ & True / True & $0$\\
+$N=\langle(1,0)\rangle$ & control negativo & $12$ & $3872$ & \textbf{False/False} & $0$\\
+\bottomrule
+\end{tabular}
+\caption{Sonda quirúrgica de $p=13$: los $9$ $S_3$-invariantes pasan
+$\rect\wedge\wc$ en universo y saturado; el control negativo falla sólo
+$\wc$ ($\cbp=\mathrm{True}$).}
+\label{tab:p13}
+\end{table}
+
+\paragraph{El control negativo reproduce el mecanismo.} El subgrupo
+$N=\langle(1,0)\rangle$ falla únicamente $\wc$ en ambos estratos: en el
+universo hay exactamente tres componentes mixtas, una por cada bloque
+especial ($b=1$, $o=28$, pesos $\{1,12\}$); en el saturado hay una
+(bloque $66\,195$, $b=1$, $o=28$, pesos $\{1,12\}$). Las auditorías L2
+($|\Orb|=|H:\Stab|$) y L3 ($w\cdot k_B=|\Orb|$) son \texttt{True} en todas
+las aristas de los $10$ subgrupos, y $\beta_{\mathrm{sat}}=0$ en los $10$.
+El veredicto es consistente con $9/90$: los $9$ subgrupos que pasan se
+verificaron empíricamente (incluidos los $3$ candidatos extra), y el control
+negativo falla por el mecanismo previsto; los $81$ subgrupos restantes no
+se enumeraron y su fallo es la predicción del criterio.
+
+\paragraph{Balance de los bloques especiales.} La Tabla~\ref{tab:balance}
+muestra el tipo de componente dentro de los tres bloques especiales y del
+bloque regular para cada subgrupo $S_3$-invariante: en los nueve casos las
+tres componentes especiales son idénticas (mismo $o$ y mismo $w$), lo que es
+exactamente el balance de las tres cámaras conjugadas. El control negativo
+rompe ese balance en las tres componentes especiales (pesos $1$ y $12$ en
+la misma componente) y deja el bloque regular regular.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+subgrupo & 3 bloques especiales ($b=1$) & bloque regular ($b=1$)\\
+\midrule
+$1$ & $3\times K_{1,72}(w{=}1)$ & $K_{1,432}(w{=}1)$\\
+$C_2^2$ & $3\times K_{1,36}(w{=}2)$ & $K_{1,108}(w{=}4)$\\
+$C_4^2$ & $3\times K_{1,18}(w{=}4)$ & $K_{1,27}(w{=}16)$\\
+$C_3^2$ & $3\times K_{1,24}(w{=}3)$ & $K_{1,48}(w{=}9)$\\
+$C_2^2{\times}C_3^2$ & $3\times K_{1,12}(w{=}6)$ & $K_{1,12}(w{=}36)$\\
+$C_4^2{\times}C_3^2$ & $3\times K_{1,6}(w{=}12)$ & $K_{1,3}(w{=}144)$\\
+$L_*$ & $3\times K_{1,24}(w{=}3)$ & $K_{1,144}(w{=}3)$\\
+$C_2^2{\times}L_*$ & $3\times K_{1,12}(w{=}6)$ & $K_{1,36}(w{=}12)$\\
+$C_4^2{\times}L_*$ & $3\times K_{1,6}(w{=}12)$ & $K_{1,9}(w{=}48)$\\
+$N=\langle(1,0)\rangle$ & $3\times$ mixta $(o{=}28,\{1,12\})$ & $K_{1,36}(w{=}12)$\\
+\bottomrule
+\end{tabular}
+\caption{Tipos de componente ($b=1$) en los tres bloques especiales de $72$
+formas y en el bloque regular de $432$ para los $10$ subgrupos de la sonda
+$p=13$. Las componentes mixtas del control negativo son la única ruptura de
+$\wc$.}
+\label{tab:balance}
+\end{table}
+
+\section{Órbitas anharmónicas de $S_3$ en $P^1(\F_p)$ (R25b)}
+
+La órbita proyectiva de $S_3$ sobre $P^1(\F_p)$ clasifica las líneas de la
+parte mansa $(\Z/(p-1)\Z)^2$. La Tabla~\ref{tab:orbitas} resume el cálculo
+del script \texttt{orbitas\_s3\_p1.py}. La órbita ``armónica''
+$\{-1,2,1/2\}$ tiene estabilizador $C_2$; la ``equianharmónica''
+$\{4,10\}$ (raíces de $t^2-t+1$) tiene estabilizador $C_3$ y aparece si
+$p\equiv 1\pmod 3$. En $p=5$ las dos líneas de $P^1(\F_5)$ son
+especial/armónica (la ``genérica'' previa era la armónica); en $p=7$ y
+$p=13$ aparece la órbita equianharmónica de tamaño $2$. Esta estructura
+explica el desglose por clase R16 de R25b: el factor $1/6$ agregado en
+$p=5$ no es una tasa uniforme por clase, sino $P5F023\to 2/9$,
+$P5F016\to 1/3$, pegado $\to -1$ (con cancelación exacta $1/16-1/16$). La
+Tabla~\ref{tab:r25b} da las celdas canónicas correspondientes.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+celda ($H_4,H_5$) & $\beta$ & $\sum_c \beta_c$ & pegado & $\beta_H$ & clases activas\\
+\midrule
+$(1,\text{triv})$ & $0$ & $0$ & $0$ & $0$ & --\\
+$(1,\text{especial})$ & $96$ & $90$ & $6$ & $96$ & $P5F023{:}72,\ P5F016{:}18$\\
+$(1,\text{genérica})$ & $144$ & $135$ & $9$ & $144$ & $P5F023{:}108,\ P5F016{:}27$\\
+$(C_2^2,\text{triv})$ & $48$ & $24$ & $24$ & $48$ & $P5F023{:}15,\ P5F018/031/057{:}3$\\
+$(C_2^2,\text{especial})$ & $64$ & $46$ & $18$ & $64$ & $P5F023{:}31,\ P5F016{:}6,\ \text{otros }3$\\
+$(C_2^2,\text{genérica})$ & $72$ & $57$ & $15$ & $72$ & $P5F023{:}39,\ P5F016{:}9,\ \text{otros }3$\\
+\bottomrule
+\end{tabular}
+\caption{Desglose canónico por clase R16 en $(5,2,3)$ (R25b): $\beta=\sum_c
+\beta_c+\text{pegado}$. Los pesos por clase en $C_2^2$ son $2/9$ y $1/3$; el
+pegado vale $-1$.}
+\label{tab:r25b}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+$p$ & $|P^1(\F_p)|$ & especial $\{0,1,\infty\}$ & armónica $\{-1,2,1/2\}$ & equianharmónica\\
+\midrule
+$5$ & $6$ & $3$ & $3$ & --\\
+$7$ & $8$ & $3$ & $3$ & $\{3,5\}$ ($2$)\\
+$11$ & $12$ & $3$ & $3$ & --\\
+$13$ & $14$ & $3$ & $3$ & $\{4,10\}$ ($2$)\\
+\bottomrule
+\end{tabular}
+\caption{Órbitas de $S_3=\mathrm{Weyl}(A_2)$ sobre $P^1(\F_p)$; el número
+entre paréntesis es el tamaño de la órbita. Para $p=11$ queda además una
+órbita genérica de tamaño $6$.}
+\label{tab:orbitas}
+\end{table}
+
+\section{Discusión, límites y programa abierto}
+
+\paragraph{Lo afirmado como verificado.} (i) En $p=3,5,7$: los recuentos
+exhaustivos de la Tabla~\ref{tab:resumen}, con $\beta_{\mathrm{sat}}=0$;
+(ii) \texttt{H\_MECANISMO} y la estructura de los tres bloques especiales
+con sus cámaras y pesos mixtos en $p=5,7$; (iii) la predicción de $p=13$:
+los $9$ subgrupos $S_3$-invariantes verificados pasan $\rect\wedge\wc$ en
+universo y saturado, con $88\,898$ bloques y el patrón esperado; el control
+negativo confirma el mecanismo; (iv) la descomposición de órbitas
+anharmónicas de R25b; (v) las erratas d=3$\to$5 y e=2$\to$3.
+
+\paragraph{Lo que queda abierto.} (a) La fórmula general de $\beta$ y de
+$s(p-1)$ para todo primo impar; no se reclama teorema general. (b) La
+generalización $m\ge 4$ y la predicción \texttt{H\_ANOMALIA\_DIVIDE\_M}:
+en característica $q$, la intersección no trivial entre la recta trivial y
+el hiperplano de suma cero en $\F_q^m$ aparece exactamente cuando $q\mid m$,
+de modo que para $m=4$ la anomalía debe saltar de $q=3$ a $q=2$; es un
+falsador barato aún no ejecutado. (c) El censo de los $90$ subgrupos de
+$C_{12}^2$ en $p=13$ no se ejecutó: los $81$ restantes quedan como
+predicción de \texttt{H\_MECANISMO}. (d) Las clases R16 exactas de las
+$5\,046$ familias pesadas de $p=13$ usan etiqueta sintética (los bloques
+especiales y el regular no las contienen); el backtracking exacto de
+isomorfismo en $p=5$ sobre $P5F071$ es un límite heredado de v1.0.0.
+
+\paragraph{Reproducibilidad.} El paquete público
+\texttt{geometria-modulos-r22-r25} v1.1.0 (repositorio
+\url{https://github.com/alexisromtz-lab/geometria-modulos-r22-r25},
+DOI conceptual \texttt{10.5281/zenodo.25541117}) contiene las ocho rondas
+\texttt{r22}--\texttt{r28} con sellos SHA-256; la verificación completa con
+\texttt{python3.12 -B verificar\_paquete.py} termina en
+\texttt{PAQUETE\_OK}. La sonda \texttt{rondas/r28/sonda\_p13.py} reproduce
+el resultado de la Tabla~\ref{tab:p13} en unos $8$--$12$ segundos (requiere
+\texttt{numpy}); la reconstrucción completa de $p=13$ (formas, órbitas,
+cierre R16, bloques) está documentada en
+\texttt{rondas/r28/NOTA\_H\_RONDA28.md}.
+
+\paragraph{Cadena de datos y sellos.} La reconstrucción de $p=13$ se ejecutó
+desde cero en esta sesión: \texttt{genforms\_p13.cpp} enumeró las $95\,895$
+formas HNF en $6$~s; \texttt{prep\_p13\_orbits.py} produjo las $16\,311$
+órbitas de permutación de columnas en $16$~s; el cierre
+\texttt{closure\_sig\_fast13\_stream} ($e=3$, anillo $\Z/2197$) resolvió los
+$11\,265$ representantes no pesados en unos $4$~min con $7$ hilos y devolvió
+$68$ clases exactas; \texttt{build\_cid\_acts.py} generó las $69$ etiquetas
+($0\ldots68$) y las acciones de $\mathrm{act}_1=(1,2,1)$,
+$\mathrm{act}_2=(1,1,2)$ para el generador $g=2$ de orden $156$;
+\texttt{p13\_build\_blocks.cpp} construyó \texttt{block\_of} en $1{,}5$~s
+(hash $64$-bit y verificación exacta de colisiones) y obtuvo $88\,898$
+bloques con los tamaños $\{1{:}88311,3{:}6,6{:}1,12{:}576,72{:}3,432{:}1\}$;
+\texttt{sonda\_p13.py} evaluó los $10$ subgrupos en universo y saturado en
+$8{,}2$~s; \texttt{check\_blocks.py} verificó la equivariancia R16 y la
+estabilidad $S_3$ de los bloques especiales. Los SHA-256 completos de las
+rondas nuevas están en los \texttt{MANIFEST.sha256} de cada ronda y en el
+manifiesto raíz del paquete. La verificación
+\texttt{python3.12 -B verificar\_paquete.py} comprueba los ocho manifiestos,
+los tests de R22--R28 y el verificador independiente de R25 y termina en
+\texttt{PAQUETE\_OK}.
+
+\paragraph{Agradecimientos y citas.} Este borrador acompaña al paquete
+v1.1.0; la versión v1.0.0 está depositada en Zenodo con DOI
+\texttt{10.5281/zenodo.25541118}. Los datos crudos y los scripts exactos
+están en las carpetas de ronda del repositorio.
+
+\begin{thebibliography}{9}
+\bibitem{R16} A.\ M.\ Howe y M.\ Römer, \emph{Closure of modules under
+elementary operations}, Bull.\ London Math.\ Soc.\ \textbf{36} (2004),
+pp.~646--650; implementación exacta en \texttt{rondas/r24/closure\_sig\_p5.cpp}
+y \texttt{rondas/r28/closure\_sig\_fast13\_stream.cpp}.
+\bibitem{Paquete} J.\ A.\ Román Martínez, \emph{Geometría de módulos
+R22--R28: Weyl($A_2$)-invariantes, borde $p=2$ corregido y cierre de $p=13$},
+\texttt{geometria-modulos-r22-r25} v1.1.0 (2026-12-28), DOI conceptual
+\texttt{10.5281/zenodo.25541117}.
+\bibitem{R27R28} Notas internas \texttt{NOTA\_H\_RONDA27.md},
+\texttt{NOTA\_H\_RONDA28.md}, \texttt{NOTA\_H\_RONDA26.md} y
+\texttt{NOTA\_R25B.md} incluidas en el paquete v1.1.0.
+\end{thebibliography}
+
+\end{document}
